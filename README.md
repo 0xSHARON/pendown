@@ -125,7 +125,7 @@ Grab the latest files from **[Releases](https://github.com/0xSHARON/pendown/rele
 
 | Platform | File | How to install |
 |---|---|---|
-| **Windows 10/11** (64-bit) | `PEN-DOWN-Windows-x64.zip` | Unzip anywhere and run **PEN DOWN.exe**. Your vault is created in a `Vault` folder next to the app. |
+| **Windows 10/11** (64-bit) | `PEN-DOWN-1.0.0-Windows-Portable.exe` | Download and double-click — no install needed. Your notes go in a `PEN DOWN Vault` folder next to the .exe. |
 | **Android 6+** | `PEN-DOWN-Android.apk` | Open the APK on your phone and allow installing from that source once. Or with a cable: `adb install -r PEN-DOWN-Android.apk` |
 
 > Windows may show *“Windows protected your PC”* for new apps that are not code-signed yet. Click **More info → Run anyway**.

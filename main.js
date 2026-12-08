@@ -9,6 +9,8 @@ const SETTINGS_FILE = () => path.join(app.getPath('userData'), 'settings.json');
 function defaultVault() {
   // Packaged:  <folder>\PEN DOWN-win32-x64\PEN DOWN.exe  ->  <folder>\Vault
   // From source: <folder>\source\main.js            ->  <folder>\Vault
+  // Portable .exe: it runs from a temporary folder, so keep the vault next to the .exe you downloaded
+  if (process.env.PORTABLE_EXECUTABLE_DIR) return path.join(process.env.PORTABLE_EXECUTABLE_DIR, 'PEN DOWN Vault');
   const base = app.isPackaged ? path.dirname(process.execPath) : __dirname;
   return path.resolve(base, '..', 'Vault');
 }
