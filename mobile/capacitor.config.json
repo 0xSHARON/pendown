@@ -2,6 +2,18 @@
   "appId": "com.pendown.notes",
   "appName": "PEN DOWN",
   "webDir": "www",
-  "android": { "allowMixedContent": false, "captureInput": true, "webContentsDebuggingEnabled": false },
-  "plugins": { "SplashScreen": { "launchShowDuration": 0 } }
+  "android": {
+    "allowMixedContent": false,
+    "captureInput": true,
+    "webContentsDebuggingEnabled": false
+  },
+  "plugins": {
+    "SplashScreen": {
+      "launchShowDuration": 0
+    },
+    "LocalNotifications": {
+      "smallIcon": "ic_stat_pendown",
+      "iconColor": "#4F46E5"
+    }
+  }
 }

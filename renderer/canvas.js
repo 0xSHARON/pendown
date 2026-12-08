@@ -68,7 +68,7 @@ function renderCanvasView(m) {
     <div class="cv-wrap" id="cvWrap" tabindex="0" aria-label="Canvas. Double-click to add a card.">
       <div class="cv-world" id="cvWorld"><svg class="cv-edges" id="cvEdges"><defs><marker id="cvArrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="context-stroke"/></marker></defs><g id="cvEdgeG"></g></svg><div id="cvNodes"></div></div>
       <div class="cv-zoom" id="cvZoom"></div>
-      <div class="cv-hint">Double-click to add a card · drag a card’s edge dot to connect · scroll to zoom · drag empty space to move around</div>
+      <div class="cv-hint">Double-click to add a card · drag a card’s edge dot to connect · scroll or pinch to zoom · drag empty space to move around</div>
     </div>`;
   cvBind();
   if (!CV.fitted) { cvFit(); CV.fitted = true; } else cvDraw();
@@ -188,8 +188,23 @@ function cvBind() {
     else { v.x -= e.deltaX || e.deltaY; }
     cvApplyView();
   };
+  // Two fingers: pinch to zoom and move around (touch screens and phones)
+  const touches = new Map(); let pinch = null;
+  wrap.style.touchAction = 'none';
+  const pinchStart = () => { const [a, b] = [...touches.values()], r = wrap.getBoundingClientRect(); pinch = { d: Math.hypot(a.x - b.x, a.y - b.y) || 1, k: CV.view.k, vx: CV.view.x, vy: CV.view.y, mx: (a.x + b.x) / 2 - r.left, my: (a.y + b.y) / 2 - r.top }; };
+  wrap.addEventListener('pointerdown', (e) => { if (e.pointerType !== 'touch') return; touches.set(e.pointerId, { x: e.clientX, y: e.clientY }); if (touches.size === 2) { drag = null; pinchStart(); e.stopImmediatePropagation(); } }, true);
+  wrap.addEventListener('pointermove', (e) => {
+    if (!touches.has(e.pointerId)) return; touches.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    if (!pinch || touches.size < 2) return;
+    e.stopImmediatePropagation();
+    const [a, b] = [...touches.values()], r = wrap.getBoundingClientRect(), mx = (a.x + b.x) / 2 - r.left, my = (a.y + b.y) / 2 - r.top;
+    const k = Math.min(3, Math.max(0.1, pinch.k * Math.hypot(a.x - b.x, a.y - b.y) / pinch.d));
+    CV.view.k = k; CV.view.x = mx - (pinch.mx - pinch.vx) * (k / pinch.k); CV.view.y = my - (pinch.my - pinch.vy) * (k / pinch.k); cvApplyView();
+  }, true);
+  const touchEnd = (e) => { if (!touches.has(e.pointerId)) return; touches.delete(e.pointerId); if (pinch) { e.stopImmediatePropagation(); if (touches.size < 2) pinch = null; } };
+  wrap.addEventListener('pointerup', touchEnd, true); wrap.addEventListener('pointercancel', touchEnd, true);
   wrap.onpointerdown = (e) => {
-    if (e.target.closest('.cv-edit')) return;
+    if (pinch || e.target.closest('.cv-edit')) return;
     wrap.focus();
     const nodeEl = e.target.closest('[data-nid]'), id = nodeEl && nodeEl.dataset.nid, n = id && nodeAt(id);
     const edgeEl = e.target.closest('[data-eid]');

@@ -7,6 +7,14 @@
   const B = document.body;
   B.classList.add('mobile', 'android');
 
+  /* ---------- Touch drag-and-drop: press and hold, then drag (kanban cards, notes onto folders) ---------- */
+  if (window.MobileDragDrop) {
+    MobileDragDrop.polyfill({ forceApply: true, holdToDrag: 350, dragImageTranslateOverride: MobileDragDrop.scrollBehaviourDragImageTranslateOverride });
+    addEventListener('touchmove', () => {}, { passive: false });
+    // Strict drag-and-drop: a place accepts a drop only if it accepts the drag when it enters
+    document.addEventListener('dragenter', (e) => e.preventDefault());
+  }
+
   /* ---------- Vault files are blob URLs on the phone ---------- */
   window.fileUrlOf = (rel) => window.PD_fileUrl(rel);
 
@@ -148,46 +156,33 @@
     document.body.appendChild(v);
   };
 
-  /* ---------- PDF reader (pdf.js), with the same notes panel as the PC ---------- */
-  let pdfjs = null;
-  const loadPdfJs = async () => { if (pdfjs) return pdfjs; pdfjs = await import('./vendor/pdfjs/pdf.min.js'); pdfjs.GlobalWorkerOptions.workerSrc = './vendor/pdfjs/pdf.worker.min.js'; return pdfjs; };
-  window.renderPdfView = async function (m) {
-    const { path, page } = S.pdf || {};
-    if (!path) { S.view = 'pdfs'; return renderAll(); }
-    const np = pdfNotePath(path), note = S.notes.get(np);
-    m.innerHTML = `<div class="toolbar"><button class="btn sm" data-act="go-pdfs">${icon('back', 14)}PDFs</button><div class="crumb"><b>${esc(pdfName(path))}</b></div>
-      <label class="pdf-pg">Page <input id="pdfPage" type="number" min="1" value="${page || 1}"> <span id="pdfOf"></span></label><button class="btn sm" id="pdfLink">Copy page link</button><button class="btn sm" id="pdfNotesBtn">Notes</button></div>
-      <div class="pdf-wrap"><div id="pdfPages" class="pdf-pages"><div class="empty">Opening…</div></div>
-        <div id="pdfSide" class="pdf-side"><div class="pdf-side-h"><b>Notes</b><button class="btn sm" id="pdfAddPage">+ Note for page</button></div>
-        <textarea class="editor" id="pdfNotes" placeholder="Write notes while you read.">${esc(note ? note.content : `# Notes on ${pdfName(path)}\n\n`)}</textarea></div></div>`;
-    const ta = $('#pdfNotes'), host = $('#pdfPages'), pg = $('#pdfPage');
-    let timer = null; ta.oninput = () => { clearTimeout(timer); timer = setTimeout(() => writeNote(np, ta.value), 600); };
-    const cur = () => Math.max(1, +pg.value || 1), link = () => `[[${pdfName(path)}#page=${cur()}]]`;
-    $('#pdfLink').onclick = async () => { try { await navigator.clipboard.writeText(link()); } catch {} toast('Copied ' + link() + ' — paste it in any note'); };
-    $('#pdfAddPage').onclick = () => { ta.value += (ta.value && !ta.value.endsWith('\n') ? '\n' : '') + `- p.${cur()} ${link()} `; ta.oninput(); ta.focus(); };
-    $('#pdfNotesBtn').onclick = () => $('#pdfSide').classList.toggle('open');
+  /* ---------- Focus timer keeps real time while the app is in the background ---------- */
+  // Android pauses the app in the background, so the end alert is scheduled with Android and the
+  // countdown catches up when you come back.
+  const N = Plug('LocalNotifications'), TIMER_ID = 7701;
+  const schedule = async () => {
+    const t = S.timer; if (!N) return;
+    try { await N.cancel({ notifications: [{ id: TIMER_ID }] }); } catch {}
+    if (!t.running) { t.endsAt = 0; return; }
+    t.endsAt = Date.now() + t.left * 1000;
     try {
-      const lib = await loadPdfJs(), bytes = window.PD_fileBytes(path);
-      if (!bytes) { host.innerHTML = '<div class="empty">This PDF is not on the phone yet. Sync to download it.</div>'; return; }
-      const doc = await lib.getDocument({ data: new Uint8Array(bytes.slice(0)) }).promise;
-      $('#pdfOf').textContent = 'of ' + doc.numPages; host.innerHTML = '';
-      const width = Math.min(host.clientWidth - 16, 1000), dpr = Math.min(2, devicePixelRatio || 1), slots = [];
-      for (let i = 1; i <= doc.numPages; i++) { const d = document.createElement('div'); d.className = 'pdf-page'; d.dataset.page = i; d.style.minHeight = Math.round(width * 1.3) + 'px'; host.appendChild(d); slots.push(d); }
-      const drawn = new Set();
-      const draw = async (i) => {
-        if (drawn.has(i)) return; drawn.add(i);
-        const pgObj = await doc.getPage(i), vp0 = pgObj.getViewport({ scale: 1 }), scale = width / vp0.width, vp = pgObj.getViewport({ scale: scale * dpr });
-        const c = document.createElement('canvas'); c.width = vp.width; c.height = vp.height; c.style.width = width + 'px'; c.style.height = (vp.height / dpr) + 'px';
-        await pgObj.render({ canvasContext: c.getContext('2d'), viewport: vp }).promise;
-        const slot = slots[i - 1]; slot.style.minHeight = ''; slot.innerHTML = ''; slot.appendChild(c);
-      };
-      const io = new IntersectionObserver((ents) => ents.forEach((en) => { const i = +en.target.dataset.page; if (en.isIntersecting) { draw(i); if (en.intersectionRatio > 0.3) { pg.value = i; S.pdf.page = i; } } }), { root: host, rootMargin: '600px 0px', threshold: [0, 0.3] });
-      slots.forEach((s) => io.observe(s));
-      const jump = (n) => { n = Math.min(doc.numPages, Math.max(1, n)); draw(n).then(() => slots[n - 1].scrollIntoView({ block: 'start' })); };
-      pg.onchange = () => jump(cur()); pg.onkeydown = (e) => { if (e.key === 'Enter') jump(cur()); };
-      if ((page || 1) > 1) jump(page);
-    } catch (e) { host.innerHTML = `<div class="empty">Could not open this PDF (${esc(e.message || e)}).</div>`; }
+      let perm = await N.checkPermissions(); if (perm.display !== 'granted') perm = await N.requestPermissions();
+      if (perm.display === 'granted') await N.schedule({ notifications: [{ id: TIMER_ID, title: t.phase === 'focus' ? 'Focus session done' : 'Break over', body: t.phase === 'focus' ? 'Nice work. Take a 5 minute break.' : 'Ready for another focus session?', schedule: { at: new Date(t.endsAt), allowWhileIdle: true }, smallIcon: 'ic_stat_pendown', iconColor: '#4F46E5' }] });
+    } catch (e) { console.warn('timer alert', e); }
   };
+  wrapFn('timerToggle', () => schedule());
+  wrapFn('timerReset', () => schedule());
+  if (A) A.addListener('resume', () => {
+    const t = S.timer; if (!t || !t.running || !t.endsAt) return;
+    const left = Math.round((t.endsAt - Date.now()) / 1000);
+    if (left <= 0) { window.PD_alertShown = true; t.left = 1; } else t.left = left;
+    if (typeof renderStatus === 'function') renderStatus(); if (typeof updateDashFocus === 'function') updateDashFocus();
+  });
+
+  /* ---------- Menu items that only make sense on a PC ---------- */
+  wrapFn('showMenu', () => {
+    document.querySelectorAll('.ctx-menu button, .ctx-menu .ctx-item').forEach((b) => { if (/Explorer|default app|Open with|Show in folder/i.test(b.textContent)) b.remove(); });
+  });
 
   /* ---------- First run and helpful defaults ---------- */
   document.addEventListener('DOMContentLoaded', () => setTimeout(updateBars, 600));

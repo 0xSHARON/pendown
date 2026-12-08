@@ -117,7 +117,7 @@ Like Obsidian, with the best community plugins already built in — on Windows a
 <img src="docs/images/phone/09-home-dark.png" width="23%" alt="Phone home screen in Tokyo Night">
 </div>
 
-**The Android app is the same PEN DOWN as on Windows** — every feature, page, theme and effect — laid out for a phone: a slide-out sidebar with your notebooks, a bottom bar (Home, Notes, Today, Tasks, More), a built-in PDF reader, web clipper, and the Android back button. It syncs your whole vault (notes, images, PDFs, canvases, icons) with your PC through the **same GitHub repository**; edits made on both devices are never lost — both versions are kept.
+**The Android app is the same PEN DOWN as on Windows** — every feature, page, theme and effect — laid out for a phone: a slide-out sidebar with your notebooks, a bottom bar (Home, Notes, Today, Tasks, More), a built-in PDF reader, press-and-hold dragging, pinch-to-zoom on the canvas and graph, a web clipper, and the Android back button. It syncs your whole vault (notes, images, PDFs, canvases, icons) with your PC through the **same GitHub repository**; edits made on both devices are never lost — both versions are kept.
 
 ## ⬇️ Download
 
@@ -125,7 +125,7 @@ Grab the latest files from **[Releases](https://github.com/0xSHARON/pendown/rele
 
 | Platform | File | How to install |
 |---|---|---|
-| **Windows 10/11** (64-bit) | `PEN-DOWN-1.0.0-Windows-Portable.exe` | Download and double-click — no install needed. Your notes go in a `PEN DOWN Vault` folder next to the .exe. |
+| **Windows 10/11** (64-bit) | `PEN-DOWN-1.1.0-Windows-Portable.exe` | Download and double-click — no install needed. Your notes go in a `PEN DOWN Vault` folder next to the .exe. |
 | **Android 6+** | `PEN-DOWN-Android.apk` | Open the APK on your phone and allow installing from that source once. Or with a cable: `adb install -r PEN-DOWN-Android.apk` |
 
 > Windows may show *“Windows protected your PC”* for new apps that are not code-signed yet. Click **More info → Run anyway**.

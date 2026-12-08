@@ -722,3 +722,15 @@ kbd { font-family: var(--mono); font-size: 11.5px; background: var(--card); bord
 .about-in { display: flex; gap: 14px; align-items: flex-start; }
 .about-name { font-family: var(--display); font-size: 18px; font-weight: 800; display: flex; align-items: center; gap: 8px; }
 .about-by { font-size: 13.5px; color: var(--text2); margin-top: 2px; }
+
+/* PDF reader */
+.pdf-pg { font-size: 13px; color: var(--muted); display: flex; align-items: center; gap: 6px; white-space: nowrap; }
+.pdf-pg input { width: 58px; height: 30px; border: 1px solid var(--line2); border-radius: 7px; padding: 0 6px; background: var(--card); color: var(--text); }
+.pdf-wrap { flex: 1; display: flex; min-height: 0; position: relative; overflow: hidden; }
+.pdf-pages { flex: 1; overflow-y: auto; background: color-mix(in srgb, var(--text) 8%, var(--bg)); padding: 8px; display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.pdf-page { background: #fff; box-shadow: 0 2px 8px rgba(0,0,0,.15); max-width: 100%; width: 100%; display: flex; justify-content: center; }
+.pdf-page canvas { display: block; max-width: 100%; height: auto !important; }
+.pdf-side { width: 360px; border-left: 1px solid var(--line); display: flex; flex-direction: column; background: var(--card); }
+.pdf-side-h { padding: 10px 14px; border-bottom: 1px solid var(--line); display: flex; align-items: center; gap: 8px; } .pdf-side-h b { flex: 1; }
+.pdf-side .editor { flex: 1; padding: 14px; min-height: 0; font-size: 14px; }
+body:not(.mobile) .pdf-side.closed { display: none; }

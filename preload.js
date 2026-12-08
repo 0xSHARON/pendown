@@ -20,6 +20,8 @@ contextBridge.exposeInMainWorld('jotter', {
   gitDisconnect: () => ipcRenderer.invoke('git:disconnect'),
   gitOptions: (patch) => ipcRenderer.invoke('git:options', patch),
   readFile: (rel) => ipcRenderer.invoke('file:read', rel),
+  readBytes: (rel) => ipcRenderer.invoke('file:bytes', rel),
+  platform: 'windows',
   fileUrl: (rel) => ipcRenderer.invoke('file:url', rel),
   importPdf: () => ipcRenderer.invoke('file:importPdf'),
   aiHasKey: () => ipcRenderer.invoke('ai:hasKey'),

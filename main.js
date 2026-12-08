@@ -120,6 +120,7 @@ app.on('web-contents-created', (_e, contents) => {
 
 
 ipcMain.handle('file:read', async (_e, rel) => { try { return await fsp.readFile(safe(rel), 'utf8'); } catch { return null; } });
+ipcMain.handle('file:bytes', async (_e, rel) => { try { return new Uint8Array(await fsp.readFile(safe(rel))); } catch { return null; } });
 ipcMain.handle('file:url', (_e, rel) => require('url').pathToFileURL(safe(rel)).href);
 ipcMain.handle('file:importPdf', async () => {
   const r = await dialog.showOpenDialog(win, { title: 'Add PDFs to your vault', properties: ['openFile', 'multiSelections'], filters: [{ name: 'PDF', extensions: ['pdf'] }] });

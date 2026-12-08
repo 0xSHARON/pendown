@@ -125,10 +125,32 @@ const DOCS = [
   ]]
 ];
 
+// On the phone the docs describe the phone: long-press instead of right-click, the top and bottom bars
+// instead of keyboard shortcuts, and no PC-only sections.
+const ON_PHONE = () => api.platform === 'android';
+const PHONE_ITEMS = {
+  'Your vault': `<p>On your phone, the vault lives inside PEN DOWN. Connect it to the same GitHub repository as your PC (<b>Settings → GitHub sync</b>) and your notes, images, PDFs and canvases stay in step on both.</p>${tryBtn('go-settings', 'Open Settings')}`,
+  'The screen, left to right': `<ul><li><b>Top bar</b> — ☰ opens your notebooks and pages, then the current page’s name, a sync spinner, 🔍 to jump to a note, ＋ for a new note and ⋯ for every command.</li><li><b>Sidebar</b> (☰) — search, recent notes, the file tree, tags and the mini calendar.</li><li><b>Bottom bar</b> — Home (dashboard), Notes, Today, Tasks and More (every page, connections, the note list and Sync now).</li><li>The Android <b>back button</b> goes back through notes and pages and closes menus.</li></ul>`,
+  'In-app browser & web clipper': `<p>Tap a web link in a note to choose <b>Open the page</b> or <b>Save page as note</b>, which saves the page text into <b>Clippings</b> with its source.</p>`,
+  'Command palette': `<p>⋯ in the top bar lists everything PEN DOWN can do. Type a few letters and tap the one you want.</p><button class="btn sm doc-try" data-doc="palette">Open the palette →</button>`,
+  'Quick open': `<p>🔍 in the top bar finds a note by name. Start with ${cd('#')} to jump straight to any heading in any note.</p>`,
+  'Back and forward': `<p>The Android back button goes back through the notes and pages you visited.</p>`,
+  'Install it': `<p>You are using it! Updates install over this version and keep your notes.</p>`
+};
+const PHONE_HIDE = new Set(['More room', 'Focus mode', 'Move and duplicate lines']);
+const PHONE_HIDE_SECTIONS = new Set(['status', 'keys']);
+const phoneText = (h) => h.replace(/Right-click/g, 'Long-press').replace(/right-click/g, 'long-press').replace(/ \(<kbd>Ctrl<\/kbd>\+click opens your normal browser\)/g, '')
+  .replace(/<kbd>Ctrl<\/kbd>\+<kbd>P<\/kbd>/g, '⋯').replace(/<kbd>Ctrl<\/kbd>\+<kbd>N<\/kbd>/g, '＋ (top bar)').replace(/<kbd>Ctrl<\/kbd>\+<kbd>O<\/kbd>/g, '🔍 (top bar)')
+  .replace(/<kbd>Ctrl<\/kbd>\+<kbd>Shift<\/kbd>\+<kbd>D<\/kbd>/g, '<b>Today</b> in the bottom bar').replace(/<kbd>Ctrl<\/kbd>\+<kbd>,<\/kbd>/g, '<b>More → Settings</b>')
+  .replace(/, show in Explorer, open with another app/g, '').replace(/show in Explorer, /g, '').replace(/drag files onto a note/g, 'use Attach in the editor').replace(/Drag<\/b> a note onto a folder/g, 'Press and hold</b> a note, then drag it onto a folder').replace(/press <b>F1<\/b>|Press F1|<kbd>F1<\/kbd>/g, 'More → Docs');
+function phoneDocs() {
+  return DOCS.filter(([id]) => !PHONE_HIDE_SECTIONS.has(id)).map(([id, t, ic, intro, items]) => [id, t, ic, phoneText(intro), items.filter((it) => !PHONE_HIDE.has(it.h)).map((it) => ({ ...it, b: PHONE_ITEMS[it.h] || phoneText(it.b) }))]);
+}
+
 function renderDocs(m) {
   const q = (S.docQuery || '').trim().toLowerCase();
   const strip = (h) => h.replace(/<[^>]+>/g, ' ');
-  const sections = DOCS.map(([id, title, ic, intro, items]) => {
+  const sections = (ON_PHONE() ? phoneDocs() : DOCS).map(([id, title, ic, intro, items]) => {
     const list = items.filter((it) => !q || (title + ' ' + it.h + ' ' + strip(it.b)).toLowerCase().includes(q));
     return { id, title, ic, intro, list, show: list.length > 0 };
   }).filter((s) => s.show);

@@ -200,6 +200,7 @@ function renderGraph(m) {
   const idx = new Map(nodes.map((o, i) => [o.n.path, i]));
   const edges = [];
   nodes.forEach((o, i) => o.n.links.forEach((l) => { const t = byName(l); if (t && idx.has(t.path) && t.path !== o.n.path) { const j = idx.get(t.path); edges.push([i, j]); o.deg++; nodes[j].deg++; } }));
+  const hadSavedView = !!(graphState && graphState.view);
   const view = graphState && graphState.view || { x: W / 2, y: H / 2, k: 1 };
   graphState = { view, pos: {} };
   let hover = null, drag = null, ticks = 0;
@@ -233,16 +234,39 @@ function renderGraph(m) {
   }
   function loop() { if (!document.body.contains(c)) return; if (ticks < 400 || drag) { step(); ticks++; } draw(); nodes.forEach((o) => (graphState.pos[o.n.path] = { x: o.x, y: o.y })); requestAnimationFrame(loop); }
   const at = (e) => { const b = c.getBoundingClientRect(); const x = (e.clientX - b.left - view.x) / view.k, y = (e.clientY - b.top - view.y) / view.k; return nodes.find((o) => Math.hypot(o.x - x, o.y - y) < 10 / Math.min(1, view.k)) || null; };
-  let pan = null, moved = false;
-  c.onmousedown = (e) => { moved = false; const o = at(e); if (o) { drag = o; } else pan = { x: e.clientX - view.x, y: e.clientY - view.y }; };
-  c.onmousemove = (e) => {
-    if (drag) { moved = true; const b = c.getBoundingClientRect(); drag.x = (e.clientX - b.left - view.x) / view.k; drag.y = (e.clientY - b.top - view.y) / view.k; ticks = Math.min(ticks, 300); }
-    else if (pan) { moved = true; view.x = e.clientX - pan.x; view.y = e.clientY - pan.y; }
-    else { hover = at(e); c.style.cursor = hover ? 'pointer' : 'grab'; }
+  // Mouse, pen and touch: drag a dot to move it, drag empty space to pan, pinch or scroll to zoom, tap a dot to open it
+  let pan = null, moved = false, touched = false;
+  const pts = new Map(); let pinch = null;
+  c.style.touchAction = 'none';
+  const zoomAt = (mx, my, k) => { k = Math.min(3, Math.max(0.2, k)); view.x = mx - (mx - view.x) * (k / view.k); view.y = my - (my - view.y) * (k / view.k); view.k = k; };
+  c.onpointerdown = (e) => {
+    touched = true; try { c.setPointerCapture(e.pointerId); } catch {} pts.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    if (pts.size === 2) { const [p1, p2] = [...pts.values()], b = c.getBoundingClientRect(); pinch = { d: Math.hypot(p1.x - p2.x, p1.y - p2.y), k: view.k, mx: (p1.x + p2.x) / 2 - b.left, my: (p1.y + p2.y) / 2 - b.top }; drag = null; pan = null; moved = true; return; }
+    moved = false; const o = at(e); if (o) { drag = o; } else pan = { x: e.clientX - view.x, y: e.clientY - view.y };
   };
-  c.onmouseup = (e) => { const o = at(e); if (!moved && o) openNote(o.n.path); drag = null; pan = null; };
-  c.onmouseleave = () => { drag = null; pan = null; hover = null; };
+  c.onpointermove = (e) => {
+    if (pts.has(e.pointerId)) pts.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    if (pinch && pts.size >= 2) { const [p1, p2] = [...pts.values()]; zoomAt(pinch.mx, pinch.my, pinch.k * Math.hypot(p1.x - p2.x, p1.y - p2.y) / pinch.d); return; }
+    if (drag) { if (Math.abs(e.movementX) + Math.abs(e.movementY) > 0) moved = true; const b = c.getBoundingClientRect(); drag.x = (e.clientX - b.left - view.x) / view.k; drag.y = (e.clientY - b.top - view.y) / view.k; ticks = Math.min(ticks, 300); }
+    else if (pan) { moved = true; view.x = e.clientX - pan.x; view.y = e.clientY - pan.y; }
+    else if (e.pointerType === 'mouse') { hover = at(e); c.style.cursor = hover ? 'pointer' : 'grab'; }
+  };
+  const end = (e) => {
+    pts.delete(e.pointerId);
+    if (pinch) { if (pts.size < 2) pinch = null; return; }
+    const o = at(e); if (!moved && o) openNote(o.n.path); drag = null; pan = null;
+  };
+  c.onpointerup = end; c.onpointercancel = end;
+  c.onpointerleave = (e) => { if (e.pointerType === 'mouse') { drag = null; pan = null; hover = null; } };
   c.onwheel = (e) => { e.preventDefault(); const b = c.getBoundingClientRect(), mx = e.clientX - b.left, my = e.clientY - b.top; const k = Math.min(3, Math.max(0.2, view.k * (e.deltaY < 0 ? 1.12 : 0.9))); view.x = mx - (mx - view.x) * (k / view.k); view.y = my - (my - view.y) * (k / view.k); view.k = k; };
+  // Fit everything on screen once the layout settles, unless you already moved around
+  setTimeout(() => {
+    if (touched || hadSavedView || !nodes.length || !document.body.contains(c)) return;
+    const xs = nodes.map((o) => o.x), ys = nodes.map((o) => o.y), b = c.getBoundingClientRect();
+    const minX = Math.min(...xs), maxX = Math.max(...xs), minY = Math.min(...ys), maxY = Math.max(...ys);
+    const k = Math.min(2, Math.max(0.2, Math.min((b.width - 80) / Math.max(1, maxX - minX), (b.height - 80) / Math.max(1, maxY - minY))));
+    view.k = k; view.x = b.width / 2 - ((minX + maxX) / 2) * k; view.y = b.height / 2 - ((minY + maxY) / 2) * k;
+  }, 1200);
   loop();
 }
 
@@ -324,7 +348,7 @@ function renderSettings(m) {
     ${featureOn('attach') ? `<div class="box"><h2>Attachments</h2><div class="mention"><span>Folder for pasted and dropped files<br><span style="color:var(--muted);font-size:12px">Inside your vault</span></span><input id="attDir" value="${esc(S.settings.attachDir || 'Attachments')}" style="width:200px;height:32px;border:1px solid var(--line2);border-radius:8px;padding:0 10px;background:var(--card)"></div></div>` : ''}
     <div class="box about-box"><h2>About</h2>
       <div class="about-in"><img src="icon.png" alt="" width="56" height="56" style="border-radius:14px">
-        <div><div class="about-name">PEN DOWN <span class="pill">v1.0.0</span></div>
+        <div><div class="about-name">PEN DOWN <span class="pill">v${APP_VERSION}</span><span class="pill">${api.platform === 'android' ? 'Android' : 'Windows'}</span></div>
           <div class="about-by">PEN DOWN made by <b>0xSHARON</b></div>
           <div style="color:var(--muted);font-size:12.5px;margin-top:2px">Your notes are plain Markdown files in your vault folder.</div>
           <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap"><button class="btn sm" data-ext="https://github.com/0xSHARON/pendown">GitHub</button><button class="btn sm" data-ext="https://github.com/0xSHARON/pendown/releases">Releases</button><button class="btn sm" data-ext="https://github.com/0xSHARON/pendown/issues">Report a problem</button><button class="btn sm" data-ext="https://github.com/0xSHARON">0xSHARON</button></div>

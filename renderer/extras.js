@@ -51,7 +51,7 @@ function renderBoard(n, el) {
     col.ondragover = (e) => { e.preventDefault(); col.classList.add('over'); };
     col.ondragleave = () => col.classList.remove('over');
     col.ondrop = (e) => {
-      e.preventDefault(); col.classList.remove('over'); if (!drag) return;
+      e.preventDefault(); e.stopPropagation(); col.classList.remove('over'); if (!drag) return;
       const to = +col.dataset.col, [fc, fk] = drag;
       const card = b.cols[fc].cards.splice(fk, 1)[0];
       const target = e.target.closest('.kcard');
@@ -61,6 +61,10 @@ function renderBoard(n, el) {
       b.cols[to].cards.splice(idx, 0, card); drag = null; save();
     };
   });
+  // Dropping in the empty space under a short column still lands in that column
+  const colAt = (x) => { let best = null, bd = Infinity; $$('.kcol[data-col]', el).forEach((c) => { const r = c.getBoundingClientRect(), d = x < r.left ? r.left - x : x > r.right ? x - r.right : 0; if (d < bd) { bd = d; best = c; } }); return best; };
+  el.ondragover = (e) => { if (!drag || e.target.closest('.kcol[data-col]')) return; const c = colAt(e.clientX); $$('.kcol.over', el).forEach((o) => o !== c && o.classList.remove('over')); if (c) { e.preventDefault(); c.classList.add('over'); } };
+  el.ondrop = (e) => { if (!drag || e.target.closest('.kcol[data-col]')) return; const c = colAt(e.clientX); if (c) c.ondrop(e); };
   el.onclick = async (e) => {
     const g = (a) => e.target.closest('[' + a + ']');
     if (g('data-kdone')) { const [c, k] = g('data-kdone').dataset.kdone.split(':').map(Number); b.cols[c].cards[k].done = !b.cols[c].cards[k].done; return save(); }

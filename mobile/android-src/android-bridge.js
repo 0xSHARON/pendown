@@ -8,6 +8,28 @@
   const lsGet = (k, d) => { try { const v = localStorage.getItem(k); return v === null ? d : JSON.parse(v); } catch { return d; } };
   const lsSet = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} };
 
+  /* ---------- Secrets (GitHub token, AI key): Android Keystore, via secure storage ---------- */
+  const SEC = {
+    cache: {},
+    plug: () => Plug('SecureStorage'),
+    async load() {
+      for (const k of [TKEY, AKEY]) {
+        const P = this.plug(); let v = null;
+        if (P) { try { v = (await P.internalGetItem({ prefixedKey: 'pendown_' + k, sync: false })).data; } catch {} }
+        const old = lsGet(k, '');
+        if (!v && old) { v = old; await this.set(k, old); }          // move a key saved by an older version
+        if (P && old) try { localStorage.removeItem(k); } catch {}   // never leave it in plain storage
+        this.cache[k] = v || '';
+      }
+    },
+    get(k) { return this.cache[k] || ''; },
+    async set(k, v) {
+      this.cache[k] = v || ''; const P = this.plug();
+      if (!P) { lsSet(k, v || ''); return; }
+      try { if (v) await P.internalSetItem({ prefixedKey: 'pendown_' + k, data: v, sync: false, access: 0 }); else await P.internalRemoveItem({ prefixedKey: 'pendown_' + k, sync: false }); } catch (e) { console.warn('secure storage', e); }
+    }
+  };
+
   /* ---------- Storage (IndexedDB) ---------- */
   let db = null;
   const open = () => new Promise((res, rej) => { const r = indexedDB.open('pendown-vault', 1); r.onupgradeneeded = () => r.result.createObjectStore('files', { keyPath: 'path' }); r.onsuccess = () => { db = r.result; res(); }; r.onerror = () => rej(r.error); });
@@ -15,7 +37,7 @@
   const p = (r) => new Promise((res, rej) => { r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error); });
   const CACHE = new Map(); let loaded = null;
   async function ready() {
-    if (!loaded) loaded = (async () => { await open(); for (const r of await p(tx('readonly').getAll())) CACHE.set(r.path, r); await migrate(); await seed(); })();
+    if (!loaded) loaded = (async () => { await open(); for (const r of await p(tx('readonly').getAll())) CACHE.set(r.path, r); await migrate(); await SEC.load(); await seed(); })();
     return loaded;
   }
   const store = {
@@ -42,7 +64,7 @@
     try {
       const old = lsGet('pendown.settings', null);
       if (old && old.sync && old.sync.owner && old.sync.token) {
-        lsSet(TKEY, old.sync.token);
+        await SEC.set(TKEY, old.sync.token);
         settings.git = { ...(settings.git || {}), connected: true, url: `https://github.com/${old.sync.owner}/${old.sync.repo}`, branch: old.sync.branch || '', auto: 15, api: old.sync.api };
         if (old.theme) { settings.theme = old.theme; settings.dark = !!old.dark; settings.themeAuto = old.themeAuto || 'off'; }
         saveS();
@@ -95,7 +117,7 @@
 
   /* ---------- GitHub sync ---------- */
   const syncState = { busy: null, onChange: null };
-  function cfg() { const g = settings.git || {}, r = parseRepoUrl(g.url), token = lsGet(TKEY, ''); return g.connected && r && token ? { ...r, token, branch: g.branch || '', api: g.api } : null; }
+  function cfg() { const g = settings.git || {}, r = parseRepoUrl(g.url), token = SEC.get(TKEY); return g.connected && r && token ? { ...r, token, branch: g.branch || '', api: g.api } : null; }
   const dirtyCount = () => [...CACHE.values()].filter((r) => syncedPath(r.path) && (r.deleted || !r.base || r.dirty)).length;
   let autoTimer = 0;
   function changed() {
@@ -159,14 +181,25 @@
     getSettings: async () => settings,
     setSettings: async (patch) => { settings = { ...settings, ...patch }; saveS(); return settings; },
     openExternal: async (url) => { if (/^https?:/i.test(url)) openExternal(url); },
-    notify: async (title, body) => { try { navigator.vibrate && navigator.vibrate([120, 80, 120]); } catch {} const N = Plug('LocalNotifications'); if (N) { try { await N.schedule({ notifications: [{ id: Date.now() % 2147483647, title, body }] }); return; } catch {} } if (typeof toast === 'function') toast(title + (body ? ' — ' + body : '')); },
+    notify: async (title, body) => {
+      if (window.PD_alertShown) { window.PD_alertShown = false; return; } // Android already showed this alert while the app was asleep
+      try { navigator.vibrate && navigator.vibrate([120, 80, 120]); } catch {}
+      const N = Plug('LocalNotifications');
+      if (N) {
+        try {
+          let perm = await N.checkPermissions(); if (perm.display !== 'granted') perm = await N.requestPermissions();
+          if (perm.display === 'granted') { await N.schedule({ notifications: [{ id: Date.now() % 2147483647, title, body: body || '', smallIcon: 'ic_stat_pendown', iconColor: '#4F46E5' }] }); return; }
+        } catch (e) { console.warn('notify', e); }
+      }
+      if (typeof toast === 'function') toast(title + (body ? ' — ' + body : ''));
+    },
     gitStatus: async () => { await ready(); const g = settings.git || {}; return { installed: true, version: 'GitHub', repo: !!cfg(), remote: g.connected ? g.url : '', branch: g.branch || 'main', changes: dirtyCount() }; },
     gitConnect: async (url) => {
       const r = parseRepoUrl(url); if (!r) return { ok: false, message: 'Paste the repository address, like https://github.com/you/notes' };
       const token = await askToken(r.owner + '/' + r.repo); if (!token) return { ok: false, message: 'Connecting needs a GitHub token.' };
       try {
         const info = await new PDGitHub({ ...r, token: token.trim(), api: (settings.git || {}).api }).check();
-        lsSet(TKEY, token.trim());
+        await SEC.set(TKEY, token.trim());
         settings.git = { ...(settings.git || {}), connected: true, url: `https://github.com/${r.owner}/${r.repo}`, branch: info.branch, lastError: '', auto: (settings.git || {}).auto ?? 15 }; saveS();
         const s = await doSync(); if (!s.ok) return s;
         if (!info.private && typeof toast === 'function') toast('Heads up: this repository is public, so anyone can read these notes.');
@@ -174,8 +207,9 @@
       } catch (e) { return { ok: false, message: e.message }; }
     },
     gitSync: () => doSync(),
-    gitDisconnect: async () => { settings.git = { ...(settings.git || {}), connected: false }; saveS(); try { localStorage.removeItem(TKEY); } catch {} return true; },
+    gitDisconnect: async () => { settings.git = { ...(settings.git || {}), connected: false }; saveS(); await SEC.set(TKEY, ''); return true; },
     gitOptions: async (patch) => { settings.git = { ...(settings.git || {}), ...patch }; saveS(); return settings.git; },
+    readBytes: async (rel) => { await ready(); const b = window.PD_fileBytes(rel); return b ? new Uint8Array(b.slice(0)) : null; },
     readFile: async (rel) => { await ready(); const r = live(clean(rel)); if (!r) return null; return r.text !== undefined ? r.text : new TextDecoder().decode(r.bin); },
     fileUrl: async (rel) => { await ready(); return urlOf(rel); },
     importPdf: async () => { await ready(); return importInto('PDFs', 'application/pdf,.pdf'); },
@@ -188,10 +222,10 @@
       if (typeof PD_showFile === 'function') return PD_showFile(rel);
     },
     revealFile: async (rel) => { if (typeof toast === 'function') toast(clean(rel)); },
-    aiHasKey: async () => !!lsGet(AKEY, ''),
-    aiSetKey: async (k) => { lsSet(AKEY, String(k || '').trim()); return true; },
+    aiHasKey: async () => { await ready(); return !!SEC.get(AKEY); },
+    aiSetKey: async (k) => { await ready(); await SEC.set(AKEY, String(k || '').trim()); return true; },
     aiAsk: async (question, passages, model) => {
-      const key = lsGet(AKEY, ''); if (!key) return { ok: false, message: 'No API key saved.' };
+      await ready(); const key = SEC.get(AKEY); if (!key) return { ok: false, message: 'No API key saved.' };
       const context = passages.map((x, i) => `[${i + 1}] From note "${x.note}":\n${x.text}`).join('\n\n');
       try {
         const r = await fetch('https://api.anthropic.com/v1/messages', { method: 'POST', headers: { 'content-type': 'application/json', 'x-api-key': key, 'anthropic-version': '2023-06-01', 'anthropic-dangerous-direct-browser-access': 'true' }, body: JSON.stringify({ model: model || 'claude-sonnet-5-5', max_tokens: 1024, system: "You answer questions using only the user's own notes, given as numbered excerpts. Be concise. When you use an excerpt, name its note as [[Note name]]. If the notes do not contain the answer, say so plainly and suggest what to write down.", messages: [{ role: 'user', content: `My notes:\n\n${context}\n\nQuestion: ${question}` }] }) });
