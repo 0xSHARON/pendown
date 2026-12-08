@@ -29,7 +29,7 @@ The UI is plain JavaScript with no build step: edit a file in `renderer/` and pr
 | File tree, mini calendar, canvas | `renderer/tree.js`, `renderer/minical.js`, `renderer/canvas.js` |
 | Themes and motion effects | `renderer/themes.js`, `renderer/bits.js` |
 | In-app docs (F1) | `renderer/docs.js` |
-| Phone app and GitHub sync | `mobile/www/app.js`, `mobile/www/sync.js` |
+| Phone app (storage, GitHub sync, phone layout, PDF reader) | `mobile/android-src/` |
 
 New features go in the `FEATURES` list in `renderer/core.js` so people can switch them off, and get a section in `renderer/docs.js`.
 
@@ -39,11 +39,11 @@ Tests run the real app headless:
 npm test                                   # core
 npx electron --no-sandbox test/tree.js     # one area
 ```
-On Linux without a screen, prefix with `xvfb-run -a`. The phone app has `mobile/test/phone.js`, which runs it against a fake GitHub API.
+On Linux without a screen, prefix with `xvfb-run -a`. The phone app has `mobile/test/full.js`, which runs it at phone size against a fake GitHub API.
 
 ## Android builds
 ```bash
-cd mobile && npm install && npx cap sync android
+cd mobile && npm install && node build-www.js && npx cap sync android
 cd android && ./gradlew assembleDebug
 ```
 For a release build, make your own keystore (`keytool -genkeypair -keystore my.keystore -alias pendown …`) and create `mobile/keystore.properties`:

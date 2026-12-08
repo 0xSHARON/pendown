@@ -1,0 +1,102 @@
+/* PEN DOWN for Android — phone layout for the full app */
+body.mobile { --mbar: 52px; --mnav: 58px; font-size: 15px; padding-top: env(safe-area-inset-top); -webkit-tap-highlight-color: transparent; overscroll-behavior: none; }
+body.mobile #app { position: relative; }
+body.mobile #status, body.mobile #right { display: none; }
+body.mobile #main { width: 100%; }
+
+/* Top bar */
+#mbar { display: none; }
+body.mobile #mbar { display: flex; align-items: center; gap: 2px; height: var(--mbar); flex: none; padding: 0 4px; background: var(--panel); border-bottom: 1px solid var(--line); z-index: 30; }
+#mbar button { width: 44px; height: 44px; border-radius: 12px; display: inline-flex; align-items: center; justify-content: center; color: var(--text2); background: none; border: 0; }
+#mbar button:active { background: var(--soft); }
+#mtitle { flex: 1; min-width: 0; font-family: var(--display); font-weight: 800; font-size: 17px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding-left: 4px; }
+#msync { display: inline-flex; color: var(--accent); }
+.mspin { display: inline-flex; animation: mspin 1s linear infinite; }
+@keyframes mspin { to { transform: rotate(360deg); } }
+
+/* Bottom bar */
+#mnav { display: none; }
+body.mobile #mnav { display: flex; flex: none; height: calc(var(--mnav) + env(safe-area-inset-bottom)); padding-bottom: env(safe-area-inset-bottom); background: var(--panel); border-top: 1px solid var(--line); z-index: 30; }
+#mnav button { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; font-size: 11px; color: var(--muted); background: none; border: 0; }
+#mnav button.on { color: var(--accent); font-weight: 700; }
+body.mobile.kb-open #mnav { display: none; }
+
+/* Sidebar becomes a slide-out drawer */
+body.mobile #sidebar { position: fixed; z-index: 50; top: env(safe-area-inset-top); bottom: 0; left: 0; width: min(88vw, 360px) !important; transform: translateX(-102%); transition: transform .22s cubic-bezier(.2,.8,.25,1); box-shadow: 0 0 40px rgba(0,0,0,.3); }
+body.mobile.drawer-open #sidebar { transform: none; }
+body.mobile.tree-on #sidebar { width: min(92vw, 380px) !important; }
+#mback { display: none; }
+body.mobile.drawer-open #mback, body.mobile.list-open #mback, body.mobile.right-open #mback { display: block; position: fixed; inset: 0; z-index: 45; background: rgba(0,0,0,.35); }
+
+/* Note list and connections become their own screens */
+body.mobile #list { display: none !important; }
+body.mobile.list-open #list { display: flex !important; position: fixed; z-index: 48; top: calc(env(safe-area-inset-top) + var(--mbar)); bottom: 0; left: 0; right: 0; width: auto; border: 0; }
+body.mobile.right-open #right { display: flex; position: fixed; z-index: 48; top: calc(env(safe-area-inset-top) + var(--mbar)); bottom: 0; right: 0; width: min(92vw, 380px); box-shadow: 0 0 40px rgba(0,0,0,.3); }
+
+/* Pages and notes */
+body.mobile .page { padding: 16px 14px 28px; }
+body.mobile .page-in { gap: 14px; }
+body.mobile .grid4, body.mobile .stats-row { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+body.mobile .row2 > * { flex: 1 1 100%; }
+body.mobile .box { padding: 14px; border-radius: 14px; }
+body.mobile h1 { font-size: 24px; }
+body.mobile .toolbar { overflow-x: auto; scrollbar-width: none; padding: 8px 10px; gap: 6px; }
+body.mobile .toolbar::-webkit-scrollbar { display: none; }
+body.mobile .toolbar .crumb { min-width: 120px; }
+body.mobile .fmtbar, body.mobile .fmt-bar { overflow-x: auto; flex-wrap: nowrap; scrollbar-width: none; }
+body.mobile textarea.editor { font-size: 16px; }
+body.mobile .md { font-size: 16.5px; }
+body.mobile .title-input { font-size: 26px; }
+body.mobile .note-scroll, body.mobile .preview, body.mobile .split > * { padding-left: 16px !important; padding-right: 16px !important; }
+body.mobile .split { flex-direction: column; }
+body.mobile .btn, body.mobile .icon-btn { min-height: 36px; }
+body.mobile .icon-btn { min-width: 36px; }
+body.mobile .heat { grid-template-columns: repeat(18, minmax(6px, 1fr)); gap: 3px; }
+body.mobile .th-grid { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
+body.mobile .th-custom .th-row, body.mobile .doc-item h3 { flex-wrap: wrap; }
+body.mobile .th-row select { min-width: 0; width: 100%; }
+body.mobile .th-acc { justify-content: flex-start; }
+body.mobile .docs-in { padding: 14px; }
+body.mobile .doc-keys td:first-child { width: auto; }
+body.mobile .fx-grid { grid-template-columns: 1fr; }
+body.mobile .mention { flex-wrap: wrap; gap: 8px; }
+body.mobile #overlay { padding-top: 8vh; align-items: flex-start; }
+body.mobile .modal { width: 94vw; }
+body.mobile .ctx-menu { min-width: 220px; font-size: 15px; }
+body.mobile .ctx-menu button { min-height: 42px; }
+body.mobile .cal-grid, body.mobile .calendar { font-size: 12px; }
+body.mobile .graph-wrap, body.mobile canvas { touch-action: none; }
+
+/* Sheets (bottom pop-ups) */
+.msheet-wrap { position: fixed; inset: 0; z-index: 70; background: rgba(0,0,0,.35); display: flex; align-items: flex-end; }
+.msheet { width: 100%; background: var(--card); border-radius: 20px 20px 0 0; padding: 16px 14px calc(16px + env(safe-area-inset-bottom)); max-height: 80vh; overflow-y: auto; animation: msheet .2s cubic-bezier(.2,.8,.25,1); }
+@keyframes msheet { from { transform: translateY(40%); opacity: 0; } }
+.msheet-h { font-weight: 700; margin: 0 4px 12px; color: var(--text2); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.mgrid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+.mgrid button { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 12px 4px; border-radius: 14px; background: none; border: 0; color: var(--text2); font-size: 11.5px; text-align: center; }
+.mgrid button:active { background: var(--soft); }
+.mgrid button svg { width: 24px; height: 24px; color: var(--accent); }
+.mlist button { display: block; width: 100%; text-align: left; padding: 14px 10px; border-radius: 12px; background: none; border: 0; font-size: 15.5px; color: var(--text); }
+.mlist button:active { background: var(--soft); }
+
+/* File viewer */
+.fx-viewer { position: fixed; inset: 0; z-index: 80; background: rgba(0,0,0,.92); display: flex; flex-direction: column; color: #fff; padding-top: env(safe-area-inset-top); }
+.fxv-top { display: flex; align-items: center; gap: 10px; padding: 10px 14px; }
+.fxv-top b { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.fxv-top button { background: none; border: 0; color: #fff; font-size: 22px; width: 44px; height: 44px; }
+.fxv-body { flex: 1; display: flex; align-items: center; justify-content: center; overflow: auto; padding: 10px; }
+.fxv-body img, .fxv-body video { max-width: 100%; max-height: 100%; }
+.fxv-msg { text-align: center; line-height: 1.6; } .fxv-msg span { opacity: .7; font-size: 13px; }
+
+/* PDF reader */
+.pdf-pg { font-size: 13px; color: var(--muted); display: flex; align-items: center; gap: 6px; white-space: nowrap; }
+.pdf-pg input { width: 58px; height: 30px; border: 1px solid var(--line2); border-radius: 7px; padding: 0 6px; background: var(--card); color: var(--text); }
+.pdf-wrap { flex: 1; display: flex; min-height: 0; position: relative; overflow: hidden; }
+.pdf-pages { flex: 1; overflow-y: auto; background: color-mix(in srgb, var(--text) 8%, var(--bg)); padding: 8px; display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.pdf-page { background: #fff; box-shadow: 0 2px 8px rgba(0,0,0,.15); max-width: 100%; width: 100%; display: flex; justify-content: center; }
+.pdf-page canvas { display: block; max-width: 100%; height: auto !important; }
+.pdf-side { width: 360px; border-left: 1px solid var(--line); display: flex; flex-direction: column; background: var(--card); }
+.pdf-side-h { padding: 10px 14px; border-bottom: 1px solid var(--line); display: flex; align-items: center; gap: 8px; } .pdf-side-h b { flex: 1; }
+.pdf-side .editor { flex: 1; padding: 14px; min-height: 0; font-size: 14px; }
+body.mobile .pdf-side { position: absolute; left: 0; right: 0; bottom: 0; width: auto; height: 45%; border-left: 0; border-top: 1px solid var(--line); transform: translateY(102%); transition: transform .2s; box-shadow: 0 -10px 30px rgba(0,0,0,.2); }
+body.mobile .pdf-side.open { transform: none; }

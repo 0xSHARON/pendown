@@ -117,7 +117,7 @@ Like Obsidian, with the best community plugins already built in — on Windows a
 <img src="docs/images/phone/09-home-dark.png" width="23%" alt="Phone home screen in Tokyo Night">
 </div>
 
-PEN DOWN for Android keeps your vault on your phone and syncs with your PC through the **same GitHub repository**: quick capture to today’s note, tasks, calendar, notebooks, search, an editor with a formatting bar, and all 28 themes. Edits made on both devices are never lost — both versions are kept.
+**The Android app is the same PEN DOWN as on Windows** — every feature, page, theme and effect — laid out for a phone: a slide-out sidebar with your notebooks, a bottom bar (Home, Notes, Today, Tasks, More), a built-in PDF reader, web clipper, and the Android back button. It syncs your whole vault (notes, images, PDFs, canvases, icons) with your PC through the **same GitHub repository**; edits made on both devices are never lost — both versions are kept.
 
 ## ⬇️ Download
 
@@ -163,6 +163,7 @@ npm run package:win     # build dist/PEN DOWN-win32-x64
 ```bash
 cd mobile
 npm install
+node build-www.js        # builds the phone app from renderer/ + mobile/android-src/
 npx cap sync android
 cd android && ./gradlew assembleDebug   # app/build/outputs/apk/debug
 ```
@@ -177,7 +178,8 @@ renderer/               The app UI (plain JavaScript, no framework)
   core.js ui.js views.js actions.js …   one file per area (tree, canvas, themes, bits, docs…)
   vendor/               marked, Lucide icons, Emojibase, Mermaid
   fonts/                bundled open-licence fonts
-mobile/                 Android app (Capacitor): www/ is the phone UI, sync.js talks to GitHub
+mobile/                 Android app (Capacitor): runs the same renderer/ with android-src/
+                        (storage, GitHub sync, phone layout, PDF reader) — build with build-www.js
 test/                   headless Electron tests (npm test)
 docs/images/            banner, logo and screenshots
 ```

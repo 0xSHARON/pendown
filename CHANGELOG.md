@@ -1,5 +1,12 @@
 # Changelog
 
+## v1.1.0 — 2026-12-08
+### Android
+- The Android app is now the full PEN DOWN: every feature, page, theme and effect from Windows, with a phone layout (slide-out sidebar, bottom bar, back button).
+- Syncs the whole vault — notes, images, PDFs, canvases and icons — not just notes.
+- Built-in PDF reader with page links and a notes panel; web clipper; image, audio and video viewer.
+- Upgrading from 1.0 keeps your notes and GitHub connection.
+
 ## v1.0.0 — 2026-12-08
 First public release. PEN DOWN made by 0xSHARON.
 
