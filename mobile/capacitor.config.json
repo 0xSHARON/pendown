@@ -1,0 +1,7 @@
+{
+  "appId": "com.pendown.notes",
+  "appName": "PEN DOWN",
+  "webDir": "www",
+  "android": { "allowMixedContent": false, "captureInput": true, "webContentsDebuggingEnabled": false },
+  "plugins": { "SplashScreen": { "launchShowDuration": 0 } }
+}

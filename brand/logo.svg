@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect x="16" y="16" width="480" height="480" rx="112" fill="#4F46E5"/>
+  <!-- ink line the nib has just written -->
+  <path d="M128 404 C 176 384, 214 420, 256 404" fill="none" stroke="#FFFFFF" stroke-opacity=".55" stroke-width="22" stroke-linecap="round"/>
+  <!-- fountain-pen nib pointing down -->
+  <g transform="translate(256 0)">
+    <rect x="-62" y="92" width="124" height="44" rx="12" fill="#FFFFFF"/>
+    <path d="M-58 150 L58 150 L70 238 C74 266 64 284 46 306 L0 392 L-46 306 C-64 284 -74 266 -70 238 Z" fill="#FFFFFF"/>
+    <path d="M0 374 L0 262" stroke="#4F46E5" stroke-width="12" stroke-linecap="round"/>
+    <circle cx="0" cy="246" r="19" fill="#4F46E5"/>
+  </g>
+</svg>

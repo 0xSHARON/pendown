@@ -1,0 +1,33 @@
+const { app } = require('electron'); const fs = require('fs'); const path = require('path');
+const tmp = '/tmp/jt6'; fs.rmSync(tmp, { recursive: true, force: true });
+const V = tmp + '/vault'; const mk = (p, c) => { fs.mkdirSync(path.dirname(V + '/' + p), { recursive: true }); fs.writeFileSync(V + '/' + p, c || '# x\n'); };
+mk('00 Dashboard/Welcome.md', '# Welcome\n\nSome **bold** text and a [[link]].\n\n- [ ] A task\n- [x] Done\n\n> [!note] Callout\n> Inside.\n\n```js\nconst a = 1;\n```\n'); mk('01 Daily/2026/12-December/2026-12-07-Monday.md'); mk('Study/Biology.md');
+fs.mkdirSync(tmp + '/user', { recursive: true });
+fs.writeFileSync(tmp + '/user/settings.json', JSON.stringify({ vault: V, expanded: ['00 Dashboard', '01 Daily', '01 Daily/2026', '01 Daily/2026/12-December'] }));
+app.setPath('userData', tmp + '/user'); require('../main.js');
+const errors = [];
+app.on('browser-window-created', (_e, win) => {
+  win.webContents.on('console-message', (e) => { if (e.level === 'error') errors.push(e.message); });
+  win.webContents.on('did-finish-load', async () => {
+    const wc = win.webContents, sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+    const run = (js) => wc.executeJavaScript(`(async()=>{try{${js}}catch(e){return 'ERR '+e.stack}})()`);
+    const shot = async (n) => fs.writeFileSync(path.join(__dirname, 'shots', 'th-' + n + '.png'), (await wc.capturePage()).toPNG());
+    await sleep(1200); const res = {};
+    res.page = await run(`go('themes'); await new Promise(r=>setTimeout(r,500)); return document.querySelectorAll('.th-card').length+' cards'`);
+    await sleep(300); await shot('page');
+    res.retroma = await run(`document.querySelector('[data-theme=retroma]').click(); await new Promise(r=>setTimeout(r,500)); return document.body.className+' | '+getComputedStyle(document.body).getPropertyValue('--accent')`);
+    await sleep(300); await shot('retroma-custom');
+    res.retromaNote = await run(`openNote('00 Dashboard/Welcome.md','preview'); await new Promise(r=>setTimeout(r,400)); return document.fonts.check('16px "Space Grotesk"')+' '+getComputedStyle(document.querySelector('.title, h1, .md')||document.body).fontFamily.slice(0,40)`);
+    await sleep(400); await shot('retroma');
+    res.accent = await run(`go('themes'); await new Promise(r=>setTimeout(r,300)); document.querySelector('[data-th=accent][data-v=teal]').click(); await new Promise(r=>setTimeout(r,300)); document.querySelector('[data-th=mode][data-v=dark]').click(); await new Promise(r=>setTimeout(r,300)); openNote('00 Dashboard/Welcome.md','preview'); await new Promise(r=>setTimeout(r,400)); return getComputedStyle(document.body).getPropertyValue('--accent')`);
+    await sleep(300); await shot('retroma-teal-dark');
+    res.arcade = await run(`await setTheme('arcade'); openNote('00 Dashboard/Welcome.md','preview'); await new Promise(r=>setTimeout(r,500)); return document.body.className`);
+    await sleep(500); await shot('arcade');
+    res.nord = await run(`await setTheme('nord'); await saveSettings({dark:true}); renderAll(); await new Promise(r=>setTimeout(r,400)); return getComputedStyle(document.body).getPropertyValue('--bg')`);
+    await sleep(300); await shot('nord');
+    res.typewriter = await run(`await setTheme('typewriter'); await saveSettings({dark:false}); renderAll(); await new Promise(r=>setTimeout(r,400)); return document.body.className`);
+    await sleep(400); await shot('typewriter');
+    res.auto = await run(`await saveSettings({themeAuto:'time', dayStart:0, nightStart:0}); await checkAutoDark(); return 'dark='+S.settings.dark`);
+    console.log('RESULT ' + JSON.stringify({ res, errors }, null, 1)); app.exit(0);
+  });
+});

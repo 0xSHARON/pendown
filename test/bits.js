@@ -1,0 +1,35 @@
+const { app } = require('electron'); const fs = require('fs'); const path = require('path');
+const tmp = '/tmp/jt9'; fs.rmSync(tmp, { recursive: true, force: true });
+const V = tmp + '/vault'; const mk = (p, c) => { fs.mkdirSync(path.dirname(V + '/' + p), { recursive: true }); fs.writeFileSync(V + '/' + p, c || '# x\n'); };
+mk('00 Dashboard/Welcome.md', '# Welcome to PEN DOWN\n\nSome **bold** text and a [[Biology]] link.\n\n## Tasks\n\n- [ ] Revise chapter 3\n- [x] Gym\n\n' + Array.from({length: 20}, (_, i) => 'Paragraph ' + i + ' with words to scroll through.').join('\n\n'));
+mk('Study/Biology.md', '# Biology\n\n- [ ] Flashcards'); mk('Work/Plan.md', '# Plan'); mk('Life/Ideas.md', '# Ideas');
+fs.mkdirSync(tmp + '/user', { recursive: true });
+fs.writeFileSync(tmp + '/user/settings.json', JSON.stringify({ vault: V, expanded: ['00 Dashboard', 'Study'] }));
+app.setPath('userData', tmp + '/user'); require('../main.js');
+const errors = [];
+app.on('browser-window-created', (_e, win) => {
+  win.webContents.on('console-message', (e) => { if (e.level === 'error' || e.level === 'warning') errors.push(e.message.slice(0, 200)); });
+  win.webContents.on('did-finish-load', async () => {
+    const wc = win.webContents, sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+    const run = (js) => wc.executeJavaScript(`(async()=>{try{${js}}catch(e){return 'ERR '+e.stack}})()`);
+    const shot = async (n) => fs.writeFileSync(path.join(__dirname, 'shots', 'fx-' + n + '.png'), (await wc.capturePage()).toPNG());
+    await sleep(1500); const res = {};
+    res.dash = await run(`go('dashboard'); await new Promise(r=>setTimeout(r,120)); const mid=document.querySelector('.stat .v').textContent; await new Promise(r=>setTimeout(r,1800)); return 'mid='+mid+' end='+document.querySelector('.stat .v').textContent+' canvas='+!!document.querySelector('#main > #fxbg')+' bg='+BG.name+' cls='+document.body.className`);
+    await shot('dash-pendown');
+    res.fps = await run(`let n=0; const s=performance.now(); await new Promise(r=>{const f=()=>{n++; if(performance.now()-s<2000) requestAnimationFrame(f); else r();}; requestAnimationFrame(f);}); return Math.round(n/2)+' rAF/s'`);
+    res.note = await run(`openNote('00 Dashboard/Welcome.md','preview'); await new Promise(r=>setTimeout(r,200)); return 'words='+document.querySelectorAll('.md .fx-w').length+' rv='+document.querySelectorAll('.md .fx-rv').length+' rvOn='+document.querySelectorAll('.md .fx-rv-on').length+' pill='+!!document.querySelector('.seg-pill')+' title='+document.getElementById('title')?.className`);
+    await sleep(900); await shot('note');
+    res.pill = await run(`document.querySelector('[data-mode=edit]').click(); await new Promise(r=>setTimeout(r,500)); const p=document.querySelector('.seg-pill'); const on=document.querySelector('.seg button.on'); return Math.round(parseFloat(p.style.left))+'=='+on.offsetLeft`);
+    res.spring = await run(`openNote('00 Dashboard/Welcome.md','preview'); await new Promise(r=>setTimeout(r,300)); const cb=document.querySelector('.md li.task input'); cb.click(); await new Promise(r=>setTimeout(r,120)); return 'popped='+document.querySelectorAll('input.fx-pop').length+' content='+S.notes.get('00 Dashboard/Welcome.md').content.includes('- [x] Revise')`);
+    res.themes = await run(`await setTheme('tokyonight'); await saveSettings({dark:true}); go('themes'); await new Promise(r=>setTimeout(r,600)); return document.querySelectorAll('#fxBox [data-fxsw]').length+' switches, bg='+BG.name`);
+    await shot('themes-page');
+    res.galaxy = await run(`go('dashboard'); await new Promise(r=>setTimeout(r,1500)); return BG.name`);
+    await shot('dash-tokyo');
+    res.app = await run(`await setFx({where:'app', bg:'aurora'}); openNote('Study/Biology.md'); await new Promise(r=>setTimeout(r,900)); return 'cls='+document.body.classList.contains('fx-bg-app')+' parent='+(BG.canvas.parentNode===document.body)`);
+    await shot('glass');
+    res.synth = await run(`await setFx({where:'dashboard', bg:'theme'}); await setTheme('synthwave'); go('dashboard'); await new Promise(r=>setTimeout(r,1200)); return BG.name`);
+    await shot('dash-synth');
+    res.off = await run(`await setFx({on:false}); go('dashboard'); await new Promise(r=>setTimeout(r,400)); return 'canvas='+!!(BG.canvas&&BG.canvas.isConnected)+' cls='+[...document.body.classList].filter(c=>c.startsWith('fx-')).join(',')`);
+    console.log('RESULT ' + JSON.stringify({ res, errors }, null, 1)); app.exit(0);
+  });
+});

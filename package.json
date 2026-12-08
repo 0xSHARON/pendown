@@ -1,0 +1,36 @@
+{
+  "name": "pen-down",
+  "version": "1.0.0",
+  "description": "PEN DOWN: linked Markdown notes for study, dev and life. Made by 0xSHARON.",
+  "homepage": "https://github.com/0xSHARON/pendown",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/0xSHARON/pendown.git"
+  },
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "test": "electron --no-sandbox test/run.js",
+    "package:win": "electron-packager . \"PEN DOWN\" --platform=win32 --arch=x64 --out=dist --asar --icon=icon.ico --overwrite --ignore=^/test --ignore=^/dist --ignore=^/brand --ignore=^/mobile --ignore=^/docs --ignore=^/scripts --app-copyright=\"Copyright (c) 2026 0xSHARON\" --win32metadata.CompanyName=0xSHARON --win32metadata.FileDescription=\"PEN DOWN\" --win32metadata.ProductName=\"PEN DOWN\""
+  },
+  "keywords": [
+    "notes",
+    "markdown",
+    "obsidian",
+    "electron",
+    "knowledge-base",
+    "second-brain",
+    "note-taking"
+  ],
+  "author": "0xSHARON",
+  "license": "MIT",
+  "dependencies": {
+    "marked": "^15.0.12"
+  },
+  "devDependencies": {
+    "@electron/packager": "^20.3.1",
+    "electron": "^38.8.6",
+    "resedit": "^3.1.1"
+  },
+  "productName": "PEN DOWN"
+}

@@ -1,0 +1,30 @@
+const { app } = require('electron'); const fs = require('fs'); const path = require('path');
+const tmp = '/tmp/jt5'; fs.rmSync(tmp, { recursive: true, force: true });
+const V = tmp + '/vault'; const mk = (p, c) => { fs.mkdirSync(path.dirname(V + '/' + p), { recursive: true }); fs.writeFileSync(V + '/' + p, c || '# x\n'); };
+mk('00 Dashboard/Welcome.md'); mk('01 Daily/2026/12-December/2026-12-07-Monday.md'); mk('02 Weekly/2026-W49.md'); for (let i = 0; i < 14; i++) mk('Study/Topic ' + i + '.md');
+fs.mkdirSync(tmp + '/user', { recursive: true });
+fs.writeFileSync(tmp + '/user/settings.json', JSON.stringify({ vault: V, dark: !process.env.LIGHT, expanded: ['00 Dashboard', 'Study'] }));
+app.setPath('userData', tmp + '/user'); require('../main.js');
+const errors = [];
+app.on('browser-window-created', (_e, win) => {
+  win.webContents.on('console-message', (e) => { if (e.level === 'error') errors.push(e.message); });
+  win.webContents.on('did-finish-load', async () => {
+    const wc = win.webContents, sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+    const run = (js) => wc.executeJavaScript(`(async()=>{try{${js}}catch(e){return 'ERR '+e.stack}})()`);
+    const w = (ms) => `await new Promise(r=>setTimeout(r,${ms}));`;
+    await sleep(1200);
+    const res = {};
+    res.render = await run(`const g=document.querySelector('.minical'); return g? document.querySelectorAll('.mc-day').length+' days, label='+document.querySelector('.mc-nav').innerText.replace(/\\n/g,' ') : 'missing'`);
+    res.existing = await run(`document.querySelector('.mc-day[data-d="2026-12-07"]').click(); ${w(300)} return S.current + ' has=' + document.querySelector('.mc-day[data-d="2026-12-07"]').classList.contains('has') + ' wk49=' + document.querySelector('.mc-wk[data-w="49"]').classList.contains('has')`);
+    res.day = await run(`document.querySelector('.mc-day[data-d="2026-12-09"]').click(); ${w(400)} return S.current + ' sel=' + document.querySelector('.mc-day.sel')?.dataset.d`);
+    res.week = await run(`document.querySelector('.mc-wk[data-w="50"]').click(); ${w(400)} return S.current`);
+    res.nav = await run(`document.querySelector('[data-mc=next]').click(); ${w(100)} const a=document.querySelector('.mc-lab').innerText; document.querySelector('[data-mc=prevyear]').click(); ${w(100)} return a+' -> '+document.querySelector('.mc-nav').innerText.replace(/\\n/g,' ')`);
+    res.month = await run(`document.querySelector('[data-mc=month]').click(); ${w(400)} return S.current`);
+    res.locate = await run(`openNote('Weekly notes/2026-W50.md'); document.querySelector('[data-mc=locate]').click(); ${w(100)} return document.querySelector('.mc-nav').innerText.replace(/\\n/g,' ')`);
+    res.today = await run(`document.querySelector('[data-mc=today]').click(); ${w(400)} return S.current`);
+    res.scroll = await run(`const b=document.querySelector('.t-body'); const c=document.querySelector('.minical').getBoundingClientRect(); return 'treeScrolls='+(b.scrollHeight>b.clientHeight)+' calBottom='+Math.round(c.bottom)+' win='+innerHeight`);
+    await sleep(300);
+    fs.writeFileSync(path.join(__dirname, 'shots', 'mc-' + (process.env.LIGHT ? 'light' : 'dark') + '.png'), (await wc.capturePage({ x: 0, y: 0, width: 360, height: 920 })).toPNG());
+    console.log('RESULT ' + JSON.stringify({ res, errors }, null, 1)); app.exit(0);
+  });
+});
