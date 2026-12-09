@@ -1,5 +1,13 @@
 # Changelog
 
+## v1.1.1 — 2026-12-09
+### Fixes
+- Docs: the phone app section now says the phone syncs the whole vault (notes, images, PDFs, canvases, icons), and install steps point to the latest release.
+
+### Project
+- New website with a full Docs page: https://0xsharon.github.io/pendown/
+- GitHub wiki pages.
+
 ## v1.1.0 — 2026-12-09
 ### Android
 - The Android app is now the full PEN DOWN: every feature, page, theme and effect from Windows, with a phone layout (slide-out sidebar, bottom bar, back button).
