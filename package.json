@@ -11,7 +11,7 @@
   "scripts": {
     "start": "electron .",
     "test": "electron --no-sandbox test/run.js",
-    "package:win": "electron-packager . \"PEN DOWN\" --platform=win32 --arch=x64 --out=dist --asar --icon=icon.ico --overwrite --ignore=^/test --ignore=^/dist --ignore=^/brand --ignore=^/mobile --ignore=^/docs --ignore=^/scripts --app-copyright=\"Copyright (c) 2026 0xSHARON\" --win32metadata.CompanyName=0xSHARON --win32metadata.FileDescription=\"PEN DOWN\" --win32metadata.ProductName=\"PEN DOWN\""
+    "package:win": "electron-packager . \"PEN DOWN\" --platform=win32 --arch=x64 --out=dist --asar --icon=icon.ico --overwrite --ignore=^/test --ignore=^/dist --ignore=^/brand --ignore=^/mobile --ignore=^/docs --ignore=^/scripts --ignore=^/wiki --app-copyright=\"Copyright (c) 2026 0xSHARON\" --win32metadata.CompanyName=0xSHARON --win32metadata.FileDescription=\"PEN DOWN\" --win32metadata.ProductName=\"PEN DOWN\""
   },
   "keywords": [
     "notes",
