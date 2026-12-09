@@ -21,7 +21,7 @@ Like Obsidian, with the best community plugins already built in — on Windows a
 ![Electron](https://img.shields.io/badge/Electron-38-47848F?style=flat-square&logo=electron&logoColor=white)
 ![Markdown](https://img.shields.io/badge/notes-plain%20Markdown-000?style=flat-square&logo=markdown&logoColor=white)
 
-**[🌐 Website](https://0xsharon.github.io/pendown/)** · **[📖 User guide](https://0xsharon.github.io/pendown/guide.html)** · **[⬇️ Download](#-download)** · **[✨ Features](#-features)** · **[📱 Phone app](#-phone-app)** · **[🛠 Build](#-build-from-source)** · **[🤝 Contribute](CONTRIBUTING.md)**
+**[🌐 Website](https://0xsharon.github.io/pendown/)** · **[📖 Docs](https://0xsharon.github.io/pendown/docs.html)** · **[⬇️ Download](#-download)** · **[✨ Features](#-features)** · **[📱 Phone app](#-phone-app)** · **[🛠 Build](#-build-from-source)** · **[🤝 Contribute](CONTRIBUTING.md)**
 
 **PEN DOWN made by [0xSHARON](https://github.com/0xSHARON)**
 

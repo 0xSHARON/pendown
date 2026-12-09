@@ -3,8 +3,8 @@
   "short_name": "PEN DOWN",
   "start_url": "./",
   "display": "standalone",
-  "background_color": "#ffffff",
-  "theme_color": "#4F46E5",
+  "background_color": "#07081a",
+  "theme_color": "#07081a",
   "icons": [
     {
       "src": "images/web/icon-192.png",

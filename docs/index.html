@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -8,7 +8,8 @@
 <meta name="author" content="0xSHARON">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <link rel="canonical" href="https://0xsharon.github.io/pendown/">
-<meta name="theme-color" content="#4F46E5">
+<meta name="theme-color" content="#07081a">
+<script>try{var t=localStorage.getItem('pd-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="images/web/icon-32.png">
 <link rel="apple-touch-icon" href="images/web/icon-180.png">
@@ -26,7 +27,9 @@
 <meta name="twitter:title" content="PEN DOWN — Free Open-Source Markdown Notes App for Windows &amp; Android">
 <meta name="twitter:description" content="PEN DOWN is a free, open-source, privacy-focused Markdown notes app for Windows and Android. Obsidian-style wiki links, graph, kanban, canvas, flashcards and free GitHub sync.">
 <meta name="twitter:image" content="https://0xsharon.github.io/pendown/images/social-preview.png">
+<link rel="preload" href="images/web/dashboard.webp" as="image" type="image/webp">
 <link rel="stylesheet" href="assets/site.css">
+
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"PEN DOWN","url":"https://0xsharon.github.io/pendown/","author":{"@type":"Person","name":"0xSHARON"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"PEN DOWN","alternateName":"PENDOWN","description":"Free, open-source, privacy-focused Markdown notes app for Windows and Android with free GitHub sync, wiki links, graph view, kanban, canvas, flashcards, daily notes and a PDF reader.","applicationCategory":"ProductivityApplication","applicationSubCategory":"Note-taking","operatingSystem":"Windows 10, Windows 11, Android 6+","softwareVersion":"1.1.0","datePublished":"2026-12-08","dateModified":"2026-12-09","url":"https://0xsharon.github.io/pendown/","downloadUrl":"https://github.com/0xSHARON/pendown/releases/latest","installUrl":"https://github.com/0xSHARON/pendown/releases/latest","image":"https://0xsharon.github.io/pendown/images/web/icon-512.png","screenshot":["https://0xsharon.github.io/pendown/images/web/dashboard.webp","https://0xsharon.github.io/pendown/images/web/note.webp","https://0xsharon.github.io/pendown/images/web/canvas.webp","https://0xsharon.github.io/pendown/images/web/graph.webp","https://0xsharon.github.io/pendown/images/web/kanban.webp","https://0xsharon.github.io/pendown/images/web/themes.webp"],"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"isAccessibleForFree":true,"license":"https://github.com/0xSHARON/pendown/blob/main/LICENSE","author":{"@type":"Person","name":"0xSHARON","url":"https://github.com/0xSHARON"},"codeRepository":"https://github.com/0xSHARON/pendown","featureList":"Four ways to view a note, Wiki links and tags, Slash commands, Autocomplete, Natural-language dates, Callouts, highlights, embeds, Table editing, Focus and typewriter mode, Obsidian-style file tree, Icons and colours, Command palette, Graph view, Starred and recent notes, Templates and scratchpad, Periodic notes, Calendar, Tasks everywhere, Flashcards, PDF reader, Focus timer, Ask your notes, Charts, Mermaid diagrams, Timelines and mind maps, Kanban boards, Canvas, Sketches, 28 themes, Accent colours and fonts, Animated backgrounds, Motion effects, Dashboard, Free GitHub sync, Android app, Attachments, Web clipper, Run code, Built-in docs"}</script>
 </head>
@@ -34,149 +37,145 @@
 <a class="skip" href="#main">Skip to content</a>
 <header class="top">
   <div class="wrap top-in">
-    <a class="brand" href="./"><img src="images/logo.png" width="32" height="32" alt="PEN DOWN logo"><span>PEN DOWN</span></a>
-    <nav aria-label="Main"><a href="./" aria-current="page">Home</a><a href="features.html">Features</a><a href="guide.html">User guide</a><a href="download.html">Download</a><a href="faq.html">FAQ</a></nav>
-    <a class="btn btn-ghost star" href="https://github.com/0xSHARON/pendown" rel="noopener"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M12 2l3 7h7l-5.5 4 2 7-6.5-4.5L5.5 20l2-7L2 9h7z"/></svg><span>Star on GitHub</span></a>
+    <a class="brand" href="./" aria-label="PEN DOWN home"><img src="images/logo.png" width="30" height="30" alt=""><span>PEN DOWN</span></a>
+    <nav class="pill-nav" aria-label="Main"><a href="./" aria-current="page">Home</a><a href="features.html">Features</a><a href="docs.html">Docs</a><a href="download.html">Download</a><a href="faq.html">FAQ</a></nav>
+    <div class="top-act">
+      <button id="themeBtn" class="icon-btn" type="button" aria-label="Switch to light mode"><svg class="i-sun" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M12 1.5v2.5M12 20v2.5M1.5 12H4M20 12h2.5M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M4.6 19.4l1.8-1.8M17.6 6.4l1.8-1.8"/></svg><svg class="i-moon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M21 14.5A9 9 0 019.5 3a.5.5 0 00-.6-.6A10 10 0 1021.6 15.1a.5.5 0 00-.6-.6z"/></svg></button>
+      <a class="star-border sm" href="https://github.com/0xSHARON/pendown" rel="noopener"><span><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path fill="currentColor" d="M12 2l3 7h7l-5.5 4 2 7-6.5-4.5L5.5 20l2-7L2 9h7z"/></svg><b>Star</b></span></a>
+    </div>
   </div>
 </header>
 <main id="main">
 
-
 <section class="hero">
+  <canvas class="fx-bg" data-fx="aurora" aria-hidden="true"></canvas>
+  <div class="hero-grid" aria-hidden="true"></div>
   <div class="wrap hero-in">
-    <div class="hero-text">
-      <p class="eyebrow">Open source · Made by 0xSHARON</p>
-      <h1>Free Markdown notes app for <span class="grad">Windows and Android</span></h1>
-      <p class="lead">PEN DOWN is a private, offline-first notes app. Your notes are plain Markdown files in your vault folder — with wiki links, a graph view, daily notes, tasks, kanban, canvas, flashcards and free sync through GitHub.</p>
-      <div class="cta">
-  <a class="btn btn-main" href="https://github.com/0xSHARON/pendown/releases/latest/download/PEN-DOWN-1.1.0-Windows-Portable.exe"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M3 5.5l7.5-1v7H3zm0 13l7.5 1v-7H3zm8.5 1.1L21 21v-8.5h-9.5zm0-15.2V11.5H21V3z"/></svg><span>Download for Windows</span></a>
-  <a class="btn btn-alt" href="https://github.com/0xSHARON/pendown/releases/latest/download/PEN-DOWN-1.1.0-Android.apk"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M17.6 9.48l1.84-3.18a.4.4 0 00-.69-.4l-1.87 3.23A11.4 11.4 0 0012 8.1c-1.74 0-3.4.37-4.88 1.03L5.25 5.9a.4.4 0 00-.69.4L6.4 9.48C3.3 11.15 1.2 14.3 1 18h22c-.2-3.7-2.3-6.85-5.4-8.52zM7 15.25a1.25 1.25 0 110-2.5 1.25 1.25 0 010 2.5zm10 0a1.25 1.25 0 110-2.5 1.25 1.25 0 010 2.5z"/></svg><span>Get the Android app</span></a>
-  <a class="btn btn-ghost" href="https://github.com/0xSHARON/pendown"><svg viewBox="0 0 16 16" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg><span>View on GitHub</span></a>
-</div>
-<p class="small">Version 1.1.0 · Free · No account · Windows 10/11 (64-bit) and Android 6+</p>
+    <a class="badge rv" href="https://github.com/0xSHARON/pendown/releases/latest"><span class="dot"></span><span class="shiny">v1.1.0 — now the full app on Android</span><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    <h1 data-blur>The free Markdown notes app <span class="nowrap">for <span class="rot" data-rotate="Windows &amp; Android|students|writers|developers|deep thinkers">Windows &amp; Android</span></span></h1>
+    <p class="lead rv" data-delay="250">Private, offline-first and open source. Your notes are plain Markdown files in your vault folder — with wiki links, a graph view, daily notes, tasks, kanban, canvas, flashcards and free sync through GitHub.</p>
+    <div class="rv" data-delay="380"><div class="cta center">
+  <a class="btn btn-main magnet" href="https://github.com/0xSHARON/pendown/releases/latest/download/PEN-DOWN-1.1.0-Windows-Portable.exe"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M3 5.5l7.5-1v7H3zm0 13l7.5 1v-7H3zm8.5 1.1L21 21v-8.5h-9.5zm0-15.2V11.5H21V3z"/></svg><span>Download for Windows</span></a>
+  <a class="btn btn-glass magnet" href="https://github.com/0xSHARON/pendown/releases/latest/download/PEN-DOWN-1.1.0-Android.apk"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M17.6 9.48l1.84-3.18a.4.4 0 00-.69-.4l-1.87 3.23A11.4 11.4 0 0012 8.1c-1.74 0-3.4.37-4.88 1.03L5.25 5.9a.4.4 0 00-.69.4L6.4 9.48C3.3 11.15 1.2 14.3 1 18h22c-.2-3.7-2.3-6.85-5.4-8.52zM7 15.25a1.25 1.25 0 110-2.5 1.25 1.25 0 010 2.5zm10 0a1.25 1.25 0 110-2.5 1.25 1.25 0 010 2.5z"/></svg><span>Get the Android app</span></a>
+</div></div>
+    <p class="small rv" data-delay="450">Free forever · No account · Windows 10/11 and Android 6+ · <a href="https://github.com/0xSHARON/pendown"><svg viewBox="0 0 16 16" width="17" height="17" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg> Open source</a></p>
+    <div class="hero-shot rv" data-delay="520"><div class="tilt frame"><div class="frame-bar"><i></i><i></i><i></i><span>PEN DOWN</span></div><img src="images/web/dashboard.webp" width="1200" height="750" alt="PEN DOWN notes app dashboard with focus timer, activity grid, tasks and today’s note" fetchpriority="high"><span class="glare"></span></div>
+      <div class="float f1"><b>🔥 12-day streak</b><span>Activity grid</span></div>
+      <div class="float f2"><b>⏱ 25:00</b><span>Focus timer</span></div>
+      <div class="float f3"><b>✓ Synced</b><span>GitHub · just now</span></div>
     </div>
-    <figure class="hero-shot"><img src="images/web/dashboard.webp" width="1200" height="750" alt="PEN DOWN notes app dashboard with focus timer, activity grid, tasks and today’s note" fetchpriority="high"></figure>
   </div>
 </section>
 
-<section class="strip" aria-label="Highlights">
-  <div class="wrap strip-in">
-    <div><b>100% free</b><span>MIT open source</span></div>
-    <div><b>No account</b><span>No tracking</span></div>
-    <div><b>Plain Markdown</b><span>No lock-in</span></div>
-    <div><b>Works offline</b><span>Local-first</span></div>
-    <div><b>Free sync</b><span>PC ↔ phone via GitHub</span></div>
+<section class="mq-sec" aria-label="Features at a glance"><div class="marquee" aria-hidden="true"><div class="mq-track"><div class="mq-set"><span>Plain Markdown</span><span>Wiki links</span><span>Graph view</span><span>Daily notes</span><span>Tasks</span><span>Kanban</span><span>Canvas</span><span>Flashcards</span><span>PDF reader</span><span>Mermaid</span><span>Charts</span><span>Mind maps</span><span>Focus timer</span><span>GitHub sync</span><span>Android app</span><span>Web clipper</span><span>Templates</span><span>Command palette</span><span>28 themes</span><span>Offline-first</span></div><div class="mq-set"><span>Plain Markdown</span><span>Wiki links</span><span>Graph view</span><span>Daily notes</span><span>Tasks</span><span>Kanban</span><span>Canvas</span><span>Flashcards</span><span>PDF reader</span><span>Mermaid</span><span>Charts</span><span>Mind maps</span><span>Focus timer</span><span>GitHub sync</span><span>Android app</span><span>Web clipper</span><span>Templates</span><span>Command palette</span><span>28 themes</span><span>Offline-first</span></div></div></div></section>
+
+<section class="wrap stats" aria-label="PEN DOWN in numbers">
+  <div><b data-count="55">55</b><span>built-in features</span></div>
+  <div><b data-count="28">28</b><span>themes, light &amp; dark</span></div>
+  <div><b data-count="74">74</b><span>docs topics</span></div>
+  <div><b data-count="0" data-suffix=" $">0 $</b><span>forever, no ads</span></div>
+</section>
+
+<section class="wrap sec">
+  <div class="sec-head rv"><p class="eyebrow">Why PEN DOWN</p><h2>Everything a notes app should be.<br><span class="grad">Nothing it shouldn’t.</span></h2><p class="sub">All the power people add to other apps with plugins — built in, fast and private.</p></div>
+  <div class="bento">
+    <article class="spot b-wide rv"><div class="b-text"><span class="b-ico">📝</span><h3>Your notes stay yours</h3><p>Every note is a <code>.md</code> file in a normal folder. Open it in any editor, back it up anywhere, keep it forever — no account, no lock-in.</p></div><pre class="b-code" aria-hidden="true"><span class="c1"># Today</span>
+- [ ] Revise <span class="c2">[[Cell Biology]]</span> 📅 2026-12-12
+- [x] Ship <span class="c3">#pendown</span> v1.1.0
+&gt; [!tip] Plain text lasts forever.</pre></article>
+    <article class="spot rv" data-delay="80"><span class="b-ico">🔌</span><h3>55 features, zero plugins</h3><p>Daily notes, tasks, kanban, canvas, flashcards, charts, Mermaid, PDF reader — one switch each.</p></article>
+    <article class="spot rv" data-delay="160"><span class="b-ico">🔒</span><h3>Private by default</h3><p>No tracking, no analytics. Nothing leaves your device unless you turn sync on.</p></article>
+    <article class="spot b-tall rv"><span class="b-ico">📱</span><h3>Same app on your phone</h3><p>Every feature and theme on Android, made for touch.</p><div class="b-phone"><div class="phone tilt "><img src="images/web/phone-home.webp" width="412" height="853" alt="PEN DOWN Android home screen" loading="lazy" decoding="async"><span class="glare"></span></div></div></article>
+    <article class="spot b-wide rv" data-delay="80"><div class="b-text"><span class="b-ico">🕸</span><h3>See how ideas connect</h3><p>Link notes with <code>[[wiki links]]</code> and explore them in a live graph. Backlinks, outline and a connections map are always one click away.</p></div><img class="b-img" src="images/web/graph.webp" width="1200" height="750" alt="PEN DOWN graph view of linked notes" loading="lazy"></article>
+    <article class="spot rv" data-delay="160"><span class="b-ico">🔄</span><h3>Free sync</h3><p>Your own private GitHub repo. Full history. Both edits kept on conflicts.</p></article>
+    <article class="spot rv"><span class="b-ico">🎨</span><h3>28 themes</h3><p>Minimal to Arcade CRT, with animated backgrounds you can switch off.</p></article>
+    <article class="spot rv" data-delay="80"><span class="b-ico">📅</span><h3>Daily notes &amp; tasks</h3><p>Today’s note in one key, due dates, a calendar and live task lists.</p></article>
+    <article class="spot rv" data-delay="160"><span class="b-ico">🧠</span><h3>Study tools</h3><p>Flashcards with spaced repetition, a PDF reader and a focus timer.</p></article>
   </div>
 </section>
 
 <section class="wrap sec">
-  <h2>Why people choose PEN DOWN</h2>
-  <div class="cards">
-    <article class="card"><h3>📝 Your notes stay yours</h3><p>Every note is a <code>.md</code> file in a normal folder on your device. Open them in any editor, back them up anywhere, keep them forever — even if you stop using PEN DOWN.</p></article>
-    <article class="card"><h3>🔌 55 features, no plugins</h3><p>Daily notes, tasks, kanban, canvas, flashcards, charts, Mermaid, a PDF reader, a file tree and autocomplete are built in. Turn each one on or off with a single switch.</p></article>
-    <article class="card"><h3>🔄 Free sync, PC and phone</h3><p>Sync through your own private GitHub repository: no subscription, full version history, and edits made on two devices are both kept.</p></article>
-    <article class="card"><h3>🎨 28 beautiful themes</h3><p>From calm Minimal and Nord to Arcade CRT and Synthwave — each with its own fonts and colours, plus optional animated backgrounds.</p></article>
+  <div class="sec-head rv"><p class="eyebrow">Tour</p><h2>One app. Every way you think.</h2></div>
+  <div class="showcase rv">
+    <div class="tabs" role="tablist" aria-label="Screenshots">
+      <button role="tab" id="t0" aria-controls="p0" aria-selected="true" tabindex="0">Notes</button><button role="tab" id="t1" aria-controls="p1" aria-selected="false" tabindex="-1">Canvas</button><button role="tab" id="t2" aria-controls="p2" aria-selected="false" tabindex="-1">Graph</button><button role="tab" id="t3" aria-controls="p3" aria-selected="false" tabindex="-1">Kanban</button><button role="tab" id="t4" aria-controls="p4" aria-selected="false" tabindex="-1">Split view</button><button role="tab" id="t5" aria-controls="p5" aria-selected="false" tabindex="-1">Themes</button><button role="tab" id="t6" aria-controls="p6" aria-selected="false" tabindex="-1">Arcade CRT</button>
+    </div>
+    <div class="panes">
+      <figure role="tabpanel" id="p0" aria-labelledby="t0" class="show"><div class="tilt frame"><div class="frame-bar"><i></i><i></i><i></i><span>PEN DOWN</span></div><img src="images/web/note.webp" width="1200" height="750" alt="A note with tables, flashcards and charts in the Catppuccin theme" loading="lazy" decoding="async"><span class="glare"></span></div><figcaption>Notes with links, tags, tables, callouts and charts.</figcaption></figure><figure role="tabpanel" id="p1" aria-labelledby="t1" class=""><div class="tilt frame"><div class="frame-bar"><i></i><i></i><i></i><span>PEN DOWN</span></div><img src="images/web/canvas.webp" width="1200" height="750" alt="Canvas board with cards, notes and arrows" loading="lazy" decoding="async"><span class="glare"></span></div><figcaption>An infinite canvas saved as a standard .canvas file.</figcaption></figure><figure role="tabpanel" id="p2" aria-labelledby="t2" class=""><div class="tilt frame"><div class="frame-bar"><i></i><i></i><i></i><span>PEN DOWN</span></div><img src="images/web/graph.webp" width="1200" height="750" alt="Graph view of linked notes" loading="lazy" decoding="async"><span class="glare"></span></div><figcaption>A live graph of every link in your vault.</figcaption></figure><figure role="tabpanel" id="p3" aria-labelledby="t3" class=""><div class="tilt frame"><div class="frame-bar"><i></i><i></i><i></i><span>PEN DOWN</span></div><img src="images/web/kanban.webp" width="1200" height="750" alt="Kanban board that is a Markdown file" loading="lazy" decoding="async"><span class="glare"></span></div><figcaption>Kanban boards that are still plain Markdown.</figcaption></figure><figure role="tabpanel" id="p4" aria-labelledby="t4" class=""><div class="tilt frame"><div class="frame-bar"><i></i><i></i><i></i><span>PEN DOWN</span></div><img src="images/web/split.webp" width="1200" height="750" alt="Split editor with live preview and a timeline" loading="lazy" decoding="async"><span class="glare"></span></div><figcaption>Write on the left, see the finished page on the right.</figcaption></figure><figure role="tabpanel" id="p5" aria-labelledby="t5" class=""><div class="tilt frame"><div class="frame-bar"><i></i><i></i><i></i><span>PEN DOWN</span></div><img src="images/web/themes.webp" width="1200" height="750" alt="Theme picker with 28 themes" loading="lazy" decoding="async"><span class="glare"></span></div><figcaption>28 themes, each with its own fonts and colours.</figcaption></figure><figure role="tabpanel" id="p6" aria-labelledby="t6" class=""><div class="tilt frame"><div class="frame-bar"><i></i><i></i><i></i><span>PEN DOWN</span></div><img src="images/web/arcade.webp" width="1200" height="750" alt="Arcade CRT theme with pixel fonts and scanlines" loading="lazy" decoding="async"><span class="glare"></span></div><figcaption>Arcade CRT: pixel fonts, scanlines and glow.</figcaption></figure>
+    </div>
   </div>
 </section>
 
-<section class="wrap sec">
-  <h2>Everything you need to take notes</h2>
-  <p class="lead-sm">A quick look at what is inside. See <a href="features.html">all features</a> or read the <a href="guide.html">full user guide</a>.</p>
-  <div class="fgrid"><section class="fgroup" id="writing-and-editing">
-  <h3>Writing & editing</h3><p class="muted">Markdown the way you like it, with the help of a modern editor.</p>
-  <ul class="fl"><li><b>Four ways to view a note</b><span>Edit, Split (editor + live preview), Read and Map (a mind map of your headings).</span></li><li><b>Wiki links and tags</b><span><code>[[Note name]]</code> links, <code>#tags</code>, backlinks and unlinked mentions, like Obsidian.</span></li><li><b>Slash commands</b><span>Type <code>/</code> to insert headings, tasks, tables, callouts, charts, diagrams, sketches, files and templates.</span></li><li><b>Autocomplete</b><span>Suggests words you already use, note names and tags as you type.</span></li></ul>
-</section><section class="fgroup" id="organise-and-find">
-  <h3>Organise & find</h3><p class="muted">A home for every note, and a way back to it in seconds.</p>
-  <ul class="fl"><li><b>Obsidian-style file tree</b><span>Notebooks are folders. Drag notes between them, colour them, sort them, right-click for more.</span></li><li><b>Icons and colours</b><span>Over 2,000 icons plus emoji for notes, notebooks and tags.</span></li><li><b>Command palette</b><span><kbd>Ctrl</kbd>+<kbd>P</kbd> runs anything PEN DOWN can do. Quick open jumps to any note or heading.</span></li><li><b>Graph view</b><span>See how your notes link together. Pan, zoom, pinch and filter.</span></li></ul>
-</section><section class="fgroup" id="daily-notes-tasks-and-study">
-  <h3>Daily notes, tasks & study</h3><p class="muted">Plan the day, track what is due and learn faster.</p>
-  <ul class="fl"><li><b>Periodic notes</b><span>Daily, weekly, monthly, quarterly and yearly notes in your own folder pattern.</span></li><li><b>Calendar</b><span>A mini calendar in the sidebar and a full calendar page showing notes and due tasks.</span></li><li><b>Tasks everywhere</b><span>Checkboxes with due dates (<code>📅 2026-12-12</code>) in any note, a Tasks page and live task queries.</span></li><li><b>Flashcards</b><span>Write <code>Question :: Answer</code> and review with spaced repetition.</span></li></ul>
-</section><section class="fgroup" id="visualise">
-  <h3>Visualise</h3><p class="muted">Turn notes into pictures without leaving Markdown.</p>
-  <ul class="fl"><li><b>Charts</b><span>Bar, line, area, pie and donut charts from a few lines of text.</span></li><li><b>Mermaid diagrams</b><span>Flowcharts, sequence diagrams, Gantt charts and more.</span></li><li><b>Timelines and mind maps</b><span>Turn lists into timelines and any note into a mind map.</span></li><li><b>Kanban boards</b><span>Boards that are still plain Markdown files. Drag cards between columns.</span></li></ul>
-</section><section class="fgroup" id="look-and-feel">
-  <h3>Look & feel</h3><p class="muted">Make it yours — or keep it calm.</p>
-  <ul class="fl"><li><b>28 themes</b><span>Each with its own fonts, headings, buttons and colours, in light and dark.</span></li><li><b>Accent colours and fonts</b><span>16 accent colours, 12 bundled fonts, 3D or neubrutalist buttons.</span></li><li><b>Animated backgrounds</b><span>Aurora, Particles, Silk, Waves, Dot Grid, Galaxy, Lightfall, Iridescence and Retro Grid.</span></li><li><b>Motion effects</b><span>Count-up numbers, blur-in text, spotlight cards and an activity snake — every one can be turned off.</span></li></ul>
-</section><section class="fgroup" id="sync-files-and-more">
-  <h3>Sync, files & more</h3><p class="muted">Everything else a notes app needs.</p>
-  <ul class="fl"><li><b>Free GitHub sync</b><span>Sync through your own private GitHub repository, between PCs and the phone. Conflicts are kept as copies, so nothing is lost.</span></li><li><b>Android app</b><span>The full PEN DOWN on your phone with a touch layout, press-and-hold dragging and pinch to zoom.</span></li><li><b>Attachments</b><span>Paste or drag images, PDFs, audio and video into notes.</span></li><li><b>Web clipper</b><span>Save web pages as notes.</span></li></ul>
-</section></div>
-</section>
-
-<section class="wrap sec">
-  <h2>Screenshots</h2>
-  <div class="gallery">
-    <figure class="shot"><img src="images/web/note.webp" width="1200" height="750" alt="A note in PEN DOWN with tables, flashcards and charts in the Catppuccin theme" loading="lazy" decoding="async"><figcaption>Notes with links, tags, tables, callouts and charts</figcaption></figure>
-    <figure class="shot"><img src="images/web/canvas.webp" width="1200" height="750" alt="PEN DOWN canvas board with cards, notes and arrows" loading="lazy" decoding="async"><figcaption>Canvas — an infinite board saved as a .canvas file</figcaption></figure>
-    <figure class="shot"><img src="images/web/graph.webp" width="1200" height="750" alt="Graph view showing how notes link together" loading="lazy" decoding="async"><figcaption>Graph view of your linked notes</figcaption></figure>
-    <figure class="shot"><img src="images/web/kanban.webp" width="1200" height="750" alt="Kanban board in PEN DOWN that is a Markdown file" loading="lazy" decoding="async"><figcaption>Kanban boards that are still Markdown</figcaption></figure>
-    <figure class="shot"><img src="images/web/split.webp" width="1200" height="750" alt="Split view editor with live preview and a timeline" loading="lazy" decoding="async"><figcaption>Split view with live preview</figcaption></figure>
-    <figure class="shot"><img src="images/web/themes.webp" width="1200" height="750" alt="Theme picker with 28 themes" loading="lazy" decoding="async"><figcaption>28 themes, light and dark</figcaption></figure>
-    <figure class="shot"><img src="images/web/dashboard-dark.webp" width="1200" height="750" alt="Dashboard in the Tokyo Night theme with the Galaxy background" loading="lazy" decoding="async"><figcaption>Dashboard in Tokyo Night</figcaption></figure>
-    <figure class="shot"><img src="images/web/arcade.webp" width="1200" height="750" alt="Arcade CRT theme with pixel fonts and scanlines" loading="lazy" decoding="async"><figcaption>Arcade CRT theme</figcaption></figure>
-  </div>
-</section>
-
-<section class="sec band">
+<section class="sec phone-sec">
+  <canvas class="fx-bg" data-fx="dotgrid" aria-hidden="true"></canvas>
   <div class="wrap two">
-    <div>
-      <h2>The full app on your Android phone</h2>
-      <p>The Android app is the same PEN DOWN as on Windows — every feature, page and theme — laid out for a phone: a slide-out sidebar with your notebooks, a bottom bar, press-and-hold dragging, pinch to zoom on the canvas and graph, a PDF reader, a web clipper and focus-timer alerts.</p>
-      <p>It syncs your whole vault — notes, images, PDFs, canvases and icons — with your PC through the same GitHub repository.</p>
-      <a class="btn btn-alt" href="https://github.com/0xSHARON/pendown/releases/latest/download/PEN-DOWN-1.1.0-Android.apk"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M17.6 9.48l1.84-3.18a.4.4 0 00-.69-.4l-1.87 3.23A11.4 11.4 0 0012 8.1c-1.74 0-3.4.37-4.88 1.03L5.25 5.9a.4.4 0 00-.69.4L6.4 9.48C3.3 11.15 1.2 14.3 1 18h22c-.2-3.7-2.3-6.85-5.4-8.52zM7 15.25a1.25 1.25 0 110-2.5 1.25 1.25 0 010 2.5zm10 0a1.25 1.25 0 110-2.5 1.25 1.25 0 010 2.5z"/></svg><span>Download the APK</span></a>
+    <div class="rv">
+      <p class="eyebrow">Android</p>
+      <h2>The whole of PEN DOWN, <span class="grad">in your pocket.</span></h2>
+      <p class="sub">Not a cut-down companion — the same app, every page and theme, laid out for touch.</p>
+      <ul class="ticks">
+        <li>Slide-out notebooks, bottom bar and the back button</li>
+        <li>Press and hold to drag cards and notes; pinch to zoom</li>
+        <li>PDF reader, web clipper and focus-timer alerts</li>
+        <li>Syncs notes, images, PDFs and canvases with your PC</li>
+      </ul>
+      <a class="btn btn-main magnet" href="https://github.com/0xSHARON/pendown/releases/latest/download/PEN-DOWN-1.1.0-Android.apk"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M17.6 9.48l1.84-3.18a.4.4 0 00-.69-.4l-1.87 3.23A11.4 11.4 0 0012 8.1c-1.74 0-3.4.37-4.88 1.03L5.25 5.9a.4.4 0 00-.69.4L6.4 9.48C3.3 11.15 1.2 14.3 1 18h22c-.2-3.7-2.3-6.85-5.4-8.52zM7 15.25a1.25 1.25 0 110-2.5 1.25 1.25 0 010 2.5zm10 0a1.25 1.25 0 110-2.5 1.25 1.25 0 010 2.5z"/></svg><span>Download the APK</span></a>
     </div>
-    <div class="phones"><img class="phone" src="images/web/phone-home.webp" width="412" height="853" alt="PEN DOWN Android app home screen" loading="lazy" decoding="async"><img class="phone" src="images/web/phone-note-read.webp" width="412" height="853" alt="Reading a note in the PEN DOWN Android app" loading="lazy" decoding="async"><img class="phone" src="images/web/phone-home-dark.webp" width="412" height="853" alt="PEN DOWN Android app in the Tokyo Night theme" loading="lazy" decoding="async"></div>
+    <div class="phones rv" data-delay="150"><div class="phone tilt p-l"><img src="images/web/phone-note-read.webp" width="412" height="853" alt="Reading a note in the PEN DOWN Android app" loading="lazy" decoding="async"><span class="glare"></span></div><div class="phone tilt p-c"><img src="images/web/phone-home-dark.webp" width="412" height="853" alt="PEN DOWN Android app in the Tokyo Night theme" loading="lazy" decoding="async"><span class="glare"></span></div><div class="phone tilt p-r"><img src="images/web/phone-tasks.webp" width="412" height="853" alt="Tasks in the PEN DOWN Android app" loading="lazy" decoding="async"><span class="glare"></span></div></div>
   </div>
 </section>
 
 <section class="wrap sec">
-  <h2>Free sync in three steps</h2>
+  <div class="sec-head rv"><p class="eyebrow">Sync</p><h2>Free sync in three steps.</h2><p class="sub">No subscription, no third-party cloud. Just a private GitHub repository that you own.</p></div>
   <ol class="steps">
-    <li><b>Make a private repository</b><span>Create an empty private repository on GitHub, for example <code>yourname/notes</code>.</span></li>
-    <li><b>Connect the PC</b><span>In PEN DOWN open <b>Settings → GitHub sync</b> and connect the repository.</span></li>
-    <li><b>Connect the phone</b><span>Create a fine-grained token with <b>Contents: Read and write</b> for that one repository, paste it in the phone app and tap Connect.</span></li>
+    <li class="spot rv"><span class="num">1</span><h3>Make a private repo</h3><p>Create an empty <b>private</b> repository on GitHub, like <code>yourname/notes</code>.</p></li>
+    <li class="spot rv" data-delay="100"><span class="num">2</span><h3>Connect your PC</h3><p>Open <b>Settings → GitHub sync</b> in PEN DOWN and connect it.</p></li>
+    <li class="spot rv" data-delay="200"><span class="num">3</span><h3>Connect your phone</h3><p>Paste a fine-grained token in the Android app and tap <b>Connect</b>.</p></li>
   </ol>
-  <p class="small">Your notes go only to your own repository. GitHub keeps every version, so you can always get an old note back.</p>
 </section>
 
 <section class="wrap sec">
-  <h2>Coming from another app?</h2>
-  <div class="cards">
-    <article class="card"><h3>From Obsidian</h3><p>Open your Obsidian vault folder in PEN DOWN. Notes, <code>[[wiki links]]</code>, tags, <code>.canvas</code> files and kanban boards work as they are — and daily notes, tasks, flashcards and charts are built in, no plugins needed.</p></article>
-    <article class="card"><h3>From Notion</h3><p>Export your Notion workspace as Markdown and copy the files into your vault. Your notes become plain files you own, readable offline, forever.</p></article>
-    <article class="card"><h3>From paper</h3><p>Start with today’s daily note (<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>D</kbd>), add tasks with due dates, and let the dashboard and calendar keep track.</p></article>
+  <div class="sec-head rv"><p class="eyebrow">Switching</p><h2>Coming from another app?</h2></div>
+  <div class="cards3">
+    <article class="spot rv"><h3>From Obsidian</h3><p>Open your vault folder. Notes, <code>[[wiki links]]</code>, tags, <code>.canvas</code> files and kanban boards work as they are — daily notes, tasks and flashcards are built in.</p></article>
+    <article class="spot rv" data-delay="100"><h3>From Notion</h3><p>Export your workspace as Markdown and copy the files into your vault. Your notes become plain files you own, readable offline.</p></article>
+    <article class="spot rv" data-delay="200"><h3>From paper</h3><p>Start with today’s daily note (<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>D</kbd>), add tasks with due dates and let the dashboard keep track.</p></article>
   </div>
 </section>
 
-<section class="wrap sec">
-  <h2>28 themes</h2>
-  <p class="tags"><span>PEN DOWN</span><span>Retroma</span><span>Arcade CRT</span><span>Minimal</span><span>Things</span><span>Blue Topaz</span><span>Nord</span><span>Dracula</span><span>Gruvbox</span><span>Solarized</span><span>Catppuccin</span><span>Rosé Pine</span><span>Tokyo Night</span><span>Everforest</span><span>Typewriter</span><span>Obsidian</span><span>Atom One</span><span>Monokai</span><span>GitHub</span><span>Notation</span><span>Kanagawa</span><span>Ayu</span><span>Synthwave ’84</span><span>Sanctum</span><span>Border</span><span>Material Ocean</span><span>Sakura</span><span>Cyberpunk</span></p>
+<section class="sec themes-sec">
+  <div class="wrap"><div class="sec-head rv"><p class="eyebrow">Make it yours</p><h2>28 themes. Light and dark.</h2></div></div>
+  <div class="marquee" aria-hidden="true"><div class="mq-track"><div class="mq-set"><span>PEN DOWN</span><span>Retroma</span><span>Arcade CRT</span><span>Minimal</span><span>Things</span><span>Blue Topaz</span><span>Nord</span><span>Dracula</span><span>Gruvbox</span><span>Solarized</span><span>Catppuccin</span><span>Rosé Pine</span><span>Tokyo Night</span><span>Everforest</span></div><div class="mq-set"><span>PEN DOWN</span><span>Retroma</span><span>Arcade CRT</span><span>Minimal</span><span>Things</span><span>Blue Topaz</span><span>Nord</span><span>Dracula</span><span>Gruvbox</span><span>Solarized</span><span>Catppuccin</span><span>Rosé Pine</span><span>Tokyo Night</span><span>Everforest</span></div></div></div><div class="marquee rev" aria-hidden="true"><div class="mq-track"><div class="mq-set"><span>Typewriter</span><span>Obsidian</span><span>Atom One</span><span>Monokai</span><span>GitHub</span><span>Notation</span><span>Kanagawa</span><span>Ayu</span><span>Synthwave ’84</span><span>Sanctum</span><span>Border</span><span>Material Ocean</span><span>Sakura</span><span>Cyberpunk</span></div><div class="mq-set"><span>Typewriter</span><span>Obsidian</span><span>Atom One</span><span>Monokai</span><span>GitHub</span><span>Notation</span><span>Kanagawa</span><span>Ayu</span><span>Synthwave ’84</span><span>Sanctum</span><span>Border</span><span>Material Ocean</span><span>Sakura</span><span>Cyberpunk</span></div></div></div>
 </section>
 
-<section class="wrap sec">
-  <h2>Frequently asked questions</h2>
-  <div class="faq"><details><summary><h3>Is PEN DOWN free?</h3></summary><p>Yes. PEN DOWN is completely free and open source under the MIT licence. There is no paid plan, no account and no ads.</p></details><details><summary><h3>Where are my notes stored?</h3></summary><p>On your own device, as plain Markdown (.md) files in a normal folder called your vault. You can open, back up or move them with any app. Nothing is uploaded unless you turn on GitHub sync.</p></details><details><summary><h3>Is PEN DOWN an Obsidian alternative?</h3></summary><p>Yes. Like Obsidian, PEN DOWN works on a folder of Markdown files with [[wiki links]], tags, a graph view, canvas and kanban boards. Many features that need community plugins in Obsidian — daily notes, tasks, flashcards, charts, kanban, a PDF reader — are built in. You can point PEN DOWN at an existing Obsidian vault.</p></details><details><summary><h3>How does sync work?</h3></summary><p>PEN DOWN syncs through a private GitHub repository that you own. It is free, keeps a full history of your notes, and works between several PCs and the Android app. If the same note changes on two devices, both versions are kept.</p></details><details><summary><h3>Does PEN DOWN work offline?</h3></summary><p>Yes. Everything works offline. Sync simply catches up the next time you are online.</p></details><details><summary><h3>Is there a phone app?</h3></summary><p>Yes, for Android 6 and newer. It is the full PEN DOWN with every feature and theme, laid out for touch, and it syncs with the PC app. An iPhone version is not available yet.</p></details></div>
-  <p><a href="faq.html">See all questions →</a></p>
+<section class="wrap sec narrow">
+  <div class="sec-head rv"><p class="eyebrow">FAQ</p><h2>Questions, answered.</h2></div>
+  <div class="faq"><details class="rv" data-delay="0"><summary><h3>Is PEN DOWN free?</h3><span class="pm" aria-hidden="true"></span></summary><p>Yes. PEN DOWN is completely free and open source under the MIT licence. There is no paid plan, no account and no ads.</p></details><details class="rv" data-delay="40"><summary><h3>Where are my notes stored?</h3><span class="pm" aria-hidden="true"></span></summary><p>On your own device, as plain Markdown (.md) files in a normal folder called your vault. You can open, back up or move them with any app. Nothing is uploaded unless you turn on GitHub sync.</p></details><details class="rv" data-delay="80"><summary><h3>Is PEN DOWN an Obsidian alternative?</h3><span class="pm" aria-hidden="true"></span></summary><p>Yes. Like Obsidian, PEN DOWN works on a folder of Markdown files with [[wiki links]], tags, a graph view, canvas and kanban boards. Many features that need community plugins in Obsidian — daily notes, tasks, flashcards, charts, kanban, a PDF reader — are built in. You can point PEN DOWN at an existing Obsidian vault.</p></details><details class="rv" data-delay="120"><summary><h3>How does sync work?</h3><span class="pm" aria-hidden="true"></span></summary><p>PEN DOWN syncs through a private GitHub repository that you own. It is free, keeps a full history of your notes, and works between several PCs and the Android app. If the same note changes on two devices, both versions are kept.</p></details><details class="rv" data-delay="160"><summary><h3>Does PEN DOWN work offline?</h3><span class="pm" aria-hidden="true"></span></summary><p>Yes. Everything works offline. Sync simply catches up the next time you are online.</p></details><details class="rv" data-delay="200"><summary><h3>Is there a phone app?</h3><span class="pm" aria-hidden="true"></span></summary><p>Yes, for Android 6 and newer. It is the full PEN DOWN with every feature and theme, laid out for touch, and it syncs with the PC app. An iPhone version is not available yet.</p></details></div>
+  <p class="center"><a class="more" href="faq.html">All questions <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M13 6l6 6-6 6"/></svg></a></p>
 </section>
 
-<section class="wrap sec final">
-  <h2>Open source, made by 0xSHARON</h2>
-  <p>PEN DOWN is free and open source under the MIT licence. If you like it, a star on GitHub helps other people find it.</p>
-  <div class="cta center"><a class="btn btn-main" href="https://github.com/0xSHARON/pendown"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M12 2l3 7h7l-5.5 4 2 7-6.5-4.5L5.5 20l2-7L2 9h7z"/></svg><span>Star PEN DOWN on GitHub</span></a><a class="btn btn-ghost" href="download.html"><span>Download</span></a></div>
+<section class="final">
+  <canvas class="fx-bg" data-fx="aurora" aria-hidden="true"></canvas>
+  <div class="wrap final-in rv">
+    <h2>Put your pen down.<br><span class="grad">Start writing.</span></h2>
+    <p class="sub">Free and open source under the MIT licence, made by 0xSHARON. A star on GitHub helps other people find PEN DOWN.</p>
+    <div class="cta center"><a class="star-border magnet" href="https://github.com/0xSHARON/pendown"><span><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path fill="currentColor" d="M12 2l3 7h7l-5.5 4 2 7-6.5-4.5L5.5 20l2-7L2 9h7z"/></svg><b>Star PEN DOWN on GitHub</b></span></a><a class="btn btn-glass magnet" href="download.html"><span>Download</span><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+  </div>
 </section>
 </main>
 <footer class="foot">
   <div class="wrap foot-in">
-    <div>
-      <a class="brand" href="./"><img src="images/logo.png" width="28" height="28" alt="" loading="lazy"><span>PEN DOWN</span></a>
-      <p>Free, open-source Markdown notes for Windows and Android.<br>Your notes are plain Markdown files in your vault folder.</p>
+    <div class="foot-brand">
+      <a class="brand" href="./"><img src="images/logo.png" width="30" height="30" alt="" loading="lazy"><span>PEN DOWN</span></a>
+      <p>Free, open-source Markdown notes for Windows and Android. Your notes are plain Markdown files in your vault folder.</p>
       <p class="made">PEN DOWN made by <a href="https://github.com/0xSHARON" rel="author">0xSHARON</a></p>
     </div>
-    <div><h2>Product</h2><a href="features.html">Features</a><a href="download.html">Download</a><a href="guide.html">User guide</a><a href="faq.html">FAQ</a></div>
+    <div><h2>Product</h2><a href="features.html">Features</a><a href="download.html">Download</a><a href="docs.html">Docs</a><a href="faq.html">FAQ</a></div>
     <div><h2>Open source</h2><a href="https://github.com/0xSHARON/pendown">Source code</a><a href="https://github.com/0xSHARON/pendown/releases">Releases</a><a href="https://github.com/0xSHARON/pendown/blob/main/CHANGELOG.md">Changelog</a><a href="https://github.com/0xSHARON/pendown/blob/main/CONTRIBUTING.md">Contribute</a><a href="https://github.com/0xSHARON/pendown/issues">Report a bug</a></div>
     <div><h2>Licence</h2><a href="https://github.com/0xSHARON/pendown/blob/main/LICENSE">MIT licence</a><a href="https://github.com/0xSHARON/pendown/blob/main/THIRD_PARTY_NOTICES.md">Third-party notices</a><a href="https://github.com/0xSHARON/pendown/blob/main/SECURITY.md">Security</a></div>
   </div>
-  <div class="wrap legal">© 2026 0xSHARON · MIT licence · PEN DOWN is not affiliated with Obsidian, Notion or GitHub.</div>
+  <div class="wrap legal"><span>© 2026 0xSHARON · MIT licence</span><span>PEN DOWN is not affiliated with Obsidian, Notion or GitHub.</span></div>
 </footer>
+<script src="assets/site.js" defer></script>
 </body>
 </html>
