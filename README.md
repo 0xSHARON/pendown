@@ -21,7 +21,7 @@ Like Obsidian, with the best community plugins already built in — on Windows a
 ![Electron](https://img.shields.io/badge/Electron-38-47848F?style=flat-square&logo=electron&logoColor=white)
 ![Markdown](https://img.shields.io/badge/notes-plain%20Markdown-000?style=flat-square&logo=markdown&logoColor=white)
 
-**[⬇️ Download](#-download)** · **[✨ Features](#-features)** · **[📱 Phone app](#-phone-app)** · **[🛠 Build](#-build-from-source)** · **[🤝 Contribute](CONTRIBUTING.md)**
+**[🌐 Website](https://0xsharon.github.io/pendown/)** · **[📖 User guide](https://0xsharon.github.io/pendown/guide.html)** · **[⬇️ Download](#-download)** · **[✨ Features](#-features)** · **[📱 Phone app](#-phone-app)** · **[🛠 Build](#-build-from-source)** · **[🤝 Contribute](CONTRIBUTING.md)**
 
 **PEN DOWN made by [0xSHARON](https://github.com/0xSHARON)**
 
@@ -126,7 +126,7 @@ Grab the latest files from **[Releases](https://github.com/0xSHARON/pendown/rele
 | Platform | File | How to install |
 |---|---|---|
 | **Windows 10/11** (64-bit) | `PEN-DOWN-1.1.0-Windows-Portable.exe` | Download and double-click — no install needed. Your notes go in a `PEN DOWN Vault` folder next to the .exe. |
-| **Android 6+** | `PEN-DOWN-Android.apk` | Open the APK on your phone and allow installing from that source once. Or with a cable: `adb install -r PEN-DOWN-Android.apk` |
+| **Android 6+** | `PEN-DOWN-1.1.0-Android.apk` | Open the APK on your phone and allow installing from that source once. Or with a cable: `adb install -r PEN-DOWN-1.1.0-Android.apk` |
 
 > Windows may show *“Windows protected your PC”* for new apps that are not code-signed yet. Click **More info → Run anyway**.
 
